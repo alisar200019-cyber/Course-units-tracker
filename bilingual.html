@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f6b6e">
+<meta name="color-scheme" content="light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FCOM001">
+<meta name="format-detection" content="telephone=no">
+<title>متابعة وحدات FCOM001</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#17283a;--mute:#64748b;--line:#e2e8f0;--pri:#0f6b6e;--pri2:#0a4f52;--green:#16a34a;--red:#dc2626;--amber:#d97706;--blue:#2563eb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px}
+.wrap{max-width:1180px;margin:0 auto;padding:14px}
+.hdr{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:14px 18px;border-radius:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hdr h1{font-size:18px;margin:0}.hdr small{opacity:.85}
+.hdr .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hdr input[type=date]{padding:5px 8px;border-radius:8px;border:0}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;background:var(--pri);color:#fff}
+.btn:hover{background:var(--pri2)}
+.btn.ghost{background:rgba(255,255,255,.18);color:#fff}
+.btn.sec{background:#e8eef3;color:var(--ink)}
+.btn.red{background:var(--red)}.btn.green{background:var(--green)}
+.btn:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2,.card h3{margin:0 0 10px;font-size:17px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;color:var(--pri)}.kpi span{color:var(--mute);font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;color:var(--mute)}
+.tab.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.bar{height:10px;background:#e5eaf0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.b-done{background:#dcfce7;color:#166534}.b-late{background:#fee2e2;color:#991b1b}.b-cur{background:#fef3c7;color:#92400e}.b-up{background:#e8eef3;color:#475569}.b-info{background:#dbeafe;color:#1e40af}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#f1f5f9;font-size:13px}
+td.l,th.l{text-align:right}
+.scroll{overflow-x:auto}
+.cell{font-weight:700;border-radius:8px;padding:2px 4px;display:block;font-size:12px}
+.c-done{background:#dcfce7;color:#166534}.c-late{background:#fee2e2;color:#991b1b}.c-cur{background:#fef3c7;color:#92400e}.c-up{background:#f1f5f9;color:#94a3b8}
+.alert{border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.blink-green{background:#dcfce7;border:2px solid var(--green);color:#14532d;animation:bg 1.1s ease-in-out infinite}
+.blink-red{background:#fee2e2;border:2px solid var(--red);color:#7f1d1d;animation:br 1s ease-in-out infinite}
+.static-green{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.static-red{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+@keyframes bg{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(22,163,74,.55)}50%{opacity:.3;box-shadow:0 0 0 8px rgba(22,163,74,0)}}
+@keyframes br{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{opacity:.3;box-shadow:0 0 0 8px rgba(220,38,38,0)}}
+@media (prefers-reduced-motion:reduce){.blink-green,.blink-red{animation-duration:3s}}
+.unit{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#fff}
+.unit .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.unit .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.muted{color:var(--mute);font-size:13px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px;color:var(--ink)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+/* login */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(160deg,#0a4f52,#0f6b6e 55%,#1d8a8d)}
+.lbox{background:#fff;border-radius:20px;max-width:640px;width:100%;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lbox h1{margin:0 0 4px;font-size:21px;text-align:center}
+.lbox p.sub{text-align:center;color:var(--mute);margin:0 0 18px;font-size:13px}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.role{border:2px solid var(--line);background:#fff;border-radius:16px;padding:16px 6px;text-align:center;font-weight:800;font-size:15px}
+.role .ic{font-size:36px;display:block;margin-bottom:4px}
+.role.on{border-color:var(--pri);background:#e6f4f4;color:var(--pri2)}
+.field{margin-bottom:10px}.field label{display:block;font-weight:700;margin-bottom:3px;font-size:14px}
+.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px}
+.err{color:var(--red);font-weight:700;margin:6px 0;font-size:14px}
+.quick{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+/* modal & toast */
+#modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+#modal .mb{background:#fff;border-radius:16px;padding:20px;max-width:460px;width:100%}
+#modal h3{margin:0 0 8px}
+.radios{display:flex;gap:10px;margin:10px 0}
+.radios label{flex:1;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700;cursor:pointer}
+.radios input{margin-left:6px}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:12px;display:none;z-index:60;font-weight:700}
+.wk td.l{text-align:right}
+.wk tr.brk td{background:#fef3c7}.wk tr.exm td{background:#e0e7ff}
+/* ===== توافق الجوال والتابلت وكل الأنظمة ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic","SF Arabic",-apple-system,BlinkMacSystemFont,Roboto,Tahoma,Arial,sans-serif;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{padding-right:max(16px,env(safe-area-inset-right,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-bottom:92px}
+.btn,.tab,.chip,.role,.radios label{touch-action:manipulation;-webkit-user-select:none;user-select:none;min-height:44px}
+.chip{display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+input,select,textarea,button{font-size:16px;-webkit-appearance:none;appearance:none}
+input[type=radio]{-webkit-appearance:radio;appearance:radio;width:18px;height:18px}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2364748b' stroke-width='2'/%3E%3C/svg%3E") no-repeat left 12px center;padding-left:34px!important}
+.hdr input[type=date]{min-height:40px;font-size:15px}
+.login{min-height:100vh;min-height:100dvh;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;position:relative}
+.scroll table:not(.wk){min-width:680px}
+.scroll table:not(.wk) th:first-child,.scroll table:not(.wk) td:first-child{position:sticky;right:0;background:#fff;z-index:1;box-shadow:-1px 0 0 var(--line)}
+.scroll table:not(.wk) th:first-child{background:#dff3e4}
+/* عناوين بارزة: خط عريض وخلفية داكنة */
+.card>h3,.card>div>h3{display:block;background:#dff3e4;color:#14532d;border:1px solid #b7e0c3;font-weight:800;font-size:18px;padding:9px 14px;border-radius:10px;margin:0 0 12px}
+.card>div>h3{margin:0}
+th{background:#dff3e4;color:#14532d;font-weight:800;border-color:#b7e0c3}
+.unit .top{background:#dff3e4;color:#14532d;border-bottom:1px solid #b7e0c3;font-weight:800;font-size:16px;margin:-12px -12px 10px;padding:12px 14px;border-radius:11px 11px 0 0;align-items:center}
+.unit .top b{font-size:18px;color:#0a4f52}
+.unit .top .muted{color:#3f6b52;font-weight:600;font-size:13px}
+#modal{overscroll-behavior:contain}
+#modal .mb{max-height:90vh;max-height:90dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#toast{bottom:max(18px,env(safe-area-inset-bottom));max-width:92vw;text-align:center}
+@media (max-width:900px){
+  .wrap{padding-top:10px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpi b{font-size:22px}
+  table{font-size:13px}
+}
+@media (max-width:600px){
+  .roles{gap:8px;grid-template-columns:repeat(2,1fr)}.role{font-size:13px;padding:12px 2px}.role .ic{font-size:30px}
+  .hdr{flex-direction:column;align-items:stretch;border-radius:0 0 14px 14px;margin:-10px -16px 12px}
+  .hdr h1{font-size:16px}
+  .hdr .tools{justify-content:space-between}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 4px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;flex:0 0 auto}
+  .card{padding:12px;border-radius:12px}
+  .lbox{padding:18px;border-radius:16px}.lbox h1{font-size:18px}
+  .unit .acts{flex-direction:column}.unit .acts .btn{width:100%}
+  .alert{flex-direction:column;align-items:stretch}.alert .btn{width:100%;margin-top:4px}
+  .alert span:last-child .btn{width:100%;margin-top:4px}
+  #modal{align-items:flex-end;padding:0}
+  #modal .mb{border-radius:18px 18px 0 0;max-width:none;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  .radios{flex-direction:column}
+}
+@media (max-width:380px){.kpis{grid-template-columns:1fr}.role{font-size:12px}}
+@media (min-width:1024px){.wrap{padding:20px}.unit:hover{border-color:#b6c7d6}}
+@media (hover:none){.btn:hover{background:var(--pri)}.btn.red:hover{background:var(--red)}.btn.green:hover{background:var(--green)}.btn.sec:hover{background:#e8eef3}}
+#demobar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0b3d3f;color:#fff;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));box-shadow:0 -6px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px}
+.dm-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.dm-x{border:0;background:#b91c1c;color:#fff;border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;min-height:36px}
+.dm-info{font-size:13px;line-height:1.6}
+.dm-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dm-l{font-size:12px;opacity:.85}
+.dm-b{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;min-height:36px}
+.dm-b.on{background:#dff3e4;color:#14532d;border-color:#dff3e4}
+body.demo{padding-bottom:230px}
+body.tour{padding-bottom:40px;padding-top:56px}
+#tour-prog{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#34d399,#fbbf24);z-index:9992;transition:width .6s}
+#tour-bar{position:fixed;top:5px;left:50%;transform:translateX(-50%);z-index:9991;background:rgba(11,61,63,.96);color:#fff;border-radius:0 0 14px 14px;padding:6px 10px calc(6px) 10px;display:flex;gap:6px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+.tlive{font-size:12px;font-weight:800;color:#fca5a5;animation:blink 1.2s infinite;margin-inline:4px}
+@keyframes blink{50%{opacity:.35}}
+#tour-bar .dm-b{min-height:34px;padding:4px 10px;font-size:13px}
+#tour-ring{position:fixed;z-index:9985;pointer-events:none;border:4px solid #fbbf24;border-radius:14px;box-shadow:0 0 0 9999px rgba(6,24,26,.55),0 0 22px 6px rgba(251,191,36,.8);transition:all .5s cubic-bezier(.4,0,.2,1);opacity:0}
+#tour-bub{position:fixed;z-index:9993;width:min(92vw,440px);background:#fff;color:#0f172a;border:3px solid #0f6b6e;border-radius:18px;padding:16px 18px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:19px;font-weight:800;line-height:1.75;pointer-events:auto;text-align:right}
+#tour-bub.mid{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(92vw,520px);font-size:21px;text-align:center}
+#tour-bub .tb{display:block}
+#tour-bub .tbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+#tour-bub .dm-b.big{background:#0f6b6e;color:#fff;border-color:#0f6b6e;font-size:16px;padding:10px 16px;min-height:46px}
+#tour-bub .arr{position:absolute;width:18px;height:18px;background:#fff;border:3px solid #0f6b6e;transform:rotate(45deg)}
+#tour-bub .arr.up{top:-12px;border-right:0;border-bottom:0}
+#tour-bub .arr.dn{bottom:-12px;border-left:0;border-top:0}
+#tour-bub.pop{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+#tour-bub.mid.pop{animation:popm .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{0%{opacity:0;scale:.7}100%{opacity:1;scale:1}}
+@keyframes popm{0%{opacity:0;scale:.8}100%{opacity:1;scale:1}}
+#tour-cur{position:fixed;z-index:9996;pointer-events:none;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));width:52px;height:52px;margin:-6px 0 0 -10px;animation:bob 1.1s ease-in-out infinite}
+#tour-cur.tap i{animation:tap .32s ease-out}
+@keyframes tap{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes bob{50%{translate:0 -5px}}
+#tour-cur i{position:absolute;border-radius:50%;transform:scale(0);opacity:0;left:-8px;top:-8px;width:46px;height:46px;background:rgba(225,29,72,.6)}
+@media(max-width:500px){#tour-bub{font-size:17px;padding:12px 14px;line-height:1.65}#tour-bub.mid{font-size:18px}}
+@media(min-width:900px){#tour-bub{font-size:22px;width:min(92vw,520px)}#tour-bub.mid{font-size:26px;width:min(92vw,640px)}}
+body.tour #modal{z-index:9980}
+body.tour{-webkit-user-select:none;user-select:none}
+body.demo .wa,body.demo .help-fab{display:none}
+.wa{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 14px;border-radius:99px;background:#15803d;color:#fff;font-weight:700;font-size:14px;line-height:1.3;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.wa:active{background:#116530}
+.help-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px 8px 14px;border-radius:99px;border:0;background:#0f6b6e;color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.help-fab span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0f6b6e;font-size:18px;line-height:1}
+.hq{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.hq summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px;list-style-position:inside}
+.hq div{padding:0 14px 12px;line-height:1.8;font-size:15px;color:#334155}
+.hq.step summary{background:#dff3e4;color:#14532d;border-radius:12px}
+.hnote{background:#fef3c7;border:1px solid #f5d98a;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.8;margin-top:10px}
+@media print{.wa,.help-fab{display:none!important}}
+@media print{.tabs,.hdr .tools,.btn,#toast,#modal{display:none!important}body{background:#fff}.card,.unit{break-inside:avoid;border-color:#999}.blink-green,.blink-red{animation:none}}
+
+.langbtn{border:1.5px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:800;cursor:pointer;min-height:36px}
+.lbox .langbtn{display:block;margin:0 0 12px;margin-inline-start:auto;background:#fff;color:#0f6b6e;border-color:#0f6b6e}
+html[dir=ltr] body{text-align:left}
+html[dir=ltr] td.l,html[dir=ltr] th.l,html[dir=ltr] .wk td.l{text-align:left}
+html[dir=ltr] .radios input{margin-left:0;margin-right:6px}
+html[dir=ltr] select{background-position:right 12px center;padding-left:12px!important;padding-right:34px!important}
+html[dir=ltr] .scroll table:not(.wk) th:first-child,html[dir=ltr] .scroll table:not(.wk) td:first-child{right:auto;left:0;box-shadow:1px 0 0 var(--line)}
+html[dir=ltr] .wa{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
+html[dir=ltr] .help-fab{right:auto;left:max(16px,env(safe-area-inset-left,0px))}
+html[dir=ltr] #tour-bub{text-align:left}
+html[dir=ltr] #tour-bub.mid{text-align:center}
+html[dir=ltr] .hdr,html[dir=ltr] .tabs,html[dir=ltr] .card,html[dir=ltr] .modal{direction:ltr}
+</style>
+</head>
+<body>
+<div id="app"><noscript><div style="padding:32px;font-size:18px;line-height:1.8;text-align:center">هذا التطبيق يحتاج تشغيل JavaScript، وهو غير متاح في معاينة واتساب أو الملفات.<br>افتحه في متصفح Safari أو Chrome من الرابط، أو من زر المشاركة ثم «فتح في Safari».</div></noscript></div>
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="mb" id="mbody"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ===================== البيانات ===================== */
+var KEY = 'fcom001_spring2027_v4';
+var START = '2027-01-17', END = '2027-06-07';
+var MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+var TEACHERS = {
+  '7113921': {name:'ATAALAH ALQATAN', pass:'FCOM#7113', secs:['M01','M02','M05','M06','M07','M08','M11','M13']},
+  '7150080': {name:'ELSIR SULIMAN',   pass:'FCOM#7150', secs:['M03','M04','M09','M10','M12','M14']}
+};
+var HEAD = {user:'head', pass:'FCOM#HEAD', name:'رئيس قسم مهارات تطوير الذات'};
+
+var RAW = {
+M01:'202600706,202600797,202600798,202600799,202600800,202600802,202600803,202600804,202600805,202600806,202600807,202600809,202600810,202600811,202600812,202600813,202600814,202600815,202600854,202600855,202600856,202600857,202600858,202600859,202600860,202600861,202600862,202600988',
+M02:'202600930,202600993,202601401,202601402,202601403,202601404,202601406,202601407,202601408,202601409,202601410,202601411,202601412,202601413,202601414,202601415,202601416,202601417,202601418,202601419,202601420,202601421,202601422,202601423,202601424,202601425,202601426,202601427,202601428,202601429,202601430',
+M03:'202503866,202600778,202600991,202600992,202601242,202601355,202601356,202601358,202601359,202601360,202601361,202601362,202601363,202601364,202601366,202601431,202601433,202601434,202601435,202601436,202601437,202601438,202601439,202601440,202601441,202601442,202601443,202601444,202601445',
+M04:'202601367,202601368,202601369,202601370,202601371,202601372,202601373,202601374,202601375,202601376,202601377,202601378,202601379,202601380,202601381,202601382,202601383,202601384,202601385,202601386,202601387,202601388,202601390,202601391,202601393,202601394,202601395,202601396,202601399',
+M05:'202601079,202601080,202601081,202601082,202601083,202601084,202601085,202601086,202601087,202601088,202601089,202601090,202601091,202601092,202601093,202601094,202601095,202601096,202601097,202601098,202601099,202601100,202601101,202601102,202601103,202601104,202601105,202601106,202601107,202601108',
+M06:'202600999,202601000,202601001,202601002,202601003,202601004,202601005,202601006,202601007,202601008,202601009,202601109,202601110,202601111,202601112,202601113,202601114,202601115,202601117,202601119,202601120,202601122,202601123,202601124,202601126,202601127',
+M07:'202503642,202601011,202601012,202601013,202601014,202601016,202601017,202601018,202601019,202601020,202601021,202601022,202601024,202601025,202601026,202601027,202601029,202601030,202601031,202601032,202601034,202601035,202601037,202601038,202601040',
+M08:'202600881,202600889,202600902,202600903,202601028,202601041,202601042,202601043,202601044,202601047,202601048,202601049,202601050,202601051,202601052,202601053,202601054,202601055,202601056,202601058,202601059,202601060,202601061,202601062,202601063,202601065,202601195,202601392,202601405',
+M09:'202600779,202600780,202600781,202600783,202600784,202600785,202600786,202600787,202600788,202600789,202600790,202600791,202600792,202600793,202600794,202600795,202601335,202601337,202601339,202601340,202601341,202601342,202601397,202601398,202601400',
+M10:'202503568,202533951,202600734,202600735,202600736,202600737,202600738,202600739,202600740,202600741,202600742,202600743,202600744,202600745,202600746,202600747,202600748,202600749,202601344,202601345,202601346,202601347,202601348,202601349,202601350,202601351,202601352,202601353,202601354',
+M11:'202504349,202600695,202600696,202600750,202600751,202600752,202600753,202600754,202600755,202600756,202600759,202600760,202600762,202600763,202600764,202600765,202600766,202600767,202600768,202600770,202600771,202600773,202600774,202600775,202600776,202601039',
+M12:'202600936,202600944,202600945,202600946,202600947,202600948,202600949,202600950,202600951,202600952,202600953,202600954,202600955,202600957,202600958,202600959,202600960,202600961,202600962,202600963,202600964,202600965,202600966,202600967,202600968,202607569',
+M13:'202600971,202600972,202600973,202600974,202600975,202600976,202600977,202600978,202600979,202600980,202600981,202600982,202600983,202600984,202600985,202600986,202600987,202600989,202600994,202600995,202600996,202600997,202600998,202601125',
+M14:'202503696,202600697,202600698,202600699,202600700,202600701,202600702,202600703,202600704,202600705,202600707,202600708,202600709,202600710,202600711,202600712,202600713,202600714,202600715,202600716,202600717,202600719,202600720,202600721,202600722,202600723,202600724,202600725,202600726'
+};
+var SECS = Object.keys(RAW);
+var STUDS = {};      /* sec -> [ids] */
+var STUD_SEC = {};   /* id -> sec */
+SECS.forEach(function(s){ STUDS[s] = RAW[s].split(','); STUDS[s].forEach(function(id){ STUD_SEC[id] = s; }); });
+var SEC_TEACHER = {};
+Object.keys(TEACHERS).forEach(function(u){ TEACHERS[u].secs.forEach(function(s){ SEC_TEACHER[s] = u; }); });
+
+var UNITS = [
+ {id:'U-01', start:'2027-01-17', end:'2027-01-28', label:'17–28 يناير', weeks:'الأسبوعان 1–2', title:'تهيئة المقرر + الفصل الأول: مفاهيم ومهارات الاتصال في المجال الصحي'},
+ {id:'U-02', start:'2027-01-31', end:'2027-02-04', label:'31 يناير – 4 فبراير', weeks:'الأسبوع 3', title:'الفصل الثاني: المهارات الحوارية والتواصل الاجتماعي في المجال الصحي'},
+ {id:'U-03', start:'2027-02-07', end:'2027-02-18', label:'7–18 فبراير', weeks:'الأسبوعان 4–5', title:'الفصل الثالث: العمل التطوعي في المجال الصحي + الاختبار القصير الأول (10%) في الأسبوع 5'},
+ {id:'U-04', start:'2027-02-21', end:'2027-02-25', label:'21–25 فبراير', weeks:'الأسبوع 6', title:'الفصل الرابع: الذكاء التواصلي، الذكاءات المتعددة والذكاء العاطفي (إجازة يوم التأسيس 21–22 فبراير)'},
+ {id:'U-05', start:'2027-03-14', end:'2027-03-25', label:'14–25 مارس', weeks:'الأسبوعان 7–8', title:'الفصل الخامس: الاتصال مع الذات وبرنامج تنمية القدرات البشرية'},
+ {id:'U-06', start:'2027-04-04', end:'2027-04-15', label:'4–15 أبريل', weeks:'الأسبوعان 10–11', title:'الفصل السادس: أدوات الاتصال في المجال الصحي (الصحة الرقمية والمقابلة) + العروض التقديمية (10%)'},
+ {id:'U-07', start:'2027-04-18', end:'2027-04-29', label:'18–29 أبريل', weeks:'الأسبوعان 12–13', title:'الفصل السابع: الاتصال في فرق العمل الصحية'},
+ {id:'U-08', start:'2027-05-02', end:'2027-05-27', label:'2–6 مايو و23–27 مايو', weeks:'الأسبوعان 14–15', title:'الفصل الثامن: ضغوط العمل في الاتصال في المجال الصحي + مراجعة شاملة'}
+];
+
+var WEEKS = [
+ {n:'1', a:'17 يناير', b:'21 يناير', t:'U-01: تهيئة المقرر + الفصل الأول', k:''},
+ {n:'2', a:'24 يناير', b:'28 يناير', t:'U-01: الفصل الأول (تابع)', k:''},
+ {n:'3', a:'31 يناير', b:'4 فبراير', t:'U-02: الفصل الثاني', k:''},
+ {n:'4', a:'7 فبراير', b:'11 فبراير', t:'U-03: الفصل الثالث', k:''},
+ {n:'5', a:'14 فبراير', b:'18 فبراير', t:'U-03: الفصل الثالث + الاختبار القصير الأول (10% — الفصلان 1–2)', k:'exm'},
+ {n:'6', a:'21 فبراير', b:'25 فبراير', t:'U-04: الفصل الرابع — إجازة يوم التأسيس (الأحد 21 والإثنين 22 فبراير)', k:''},
+ {n:'—', a:'28 فبراير', b:'13 مارس', t:'إجازة عيد الفطر المبارك (أسبوعان) — تُستأنف الدراسة الأحد 14 مارس', k:'brk'},
+ {n:'7', a:'14 مارس', b:'18 مارس', t:'U-05: الفصل الخامس', k:''},
+ {n:'8', a:'21 مارس', b:'25 مارس', t:'U-05: الفصل الخامس (تابع)', k:''},
+ {n:'9', a:'28 مارس', b:'1 أبريل', t:'اختبارات منتصف الفصل التحريرية (25% — الفصول 1–4) — تُعلّق المحاضرات', k:'exm'},
+ {n:'10', a:'4 أبريل', b:'8 أبريل', t:'U-06: الفصل السادس + العروض التقديمية (10%)', k:''},
+ {n:'11', a:'11 أبريل', b:'15 أبريل', t:'U-06: الفصل السادس + العروض التقديمية — إجازة إضافية الأحد 11 أبريل', k:''},
+ {n:'12', a:'18 أبريل', b:'22 أبريل', t:'U-07: الفصل السابع + العروض التقديمية', k:''},
+ {n:'13', a:'25 أبريل', b:'29 أبريل', t:'U-07: الفصل السابع (تابع)', k:''},
+ {n:'14', a:'2 مايو', b:'6 مايو', t:'U-08: الفصل الثامن', k:''},
+ {n:'—', a:'9 مايو', b:'20 مايو', t:'إجازة عيد الأضحى المبارك — تُستأنف الدراسة الأحد 23 مايو', k:'brk'},
+ {n:'15', a:'23 مايو', b:'27 مايو', t:'U-08: الفصل الثامن + مراجعة شاملة', k:''},
+ {n:'—', a:'7 يونيو', b:'7 يونيو', t:'نهاية المحاضرات، يليها الاختبار النهائي (50% — الفصول 1–8) والحضور (5% عبر النظام)', k:'exm'}
+];
+
+/* ===================== الحالة ===================== */
+var MEM = null;
+function load(){
+  try{ var x = JSON.parse(localStorage.getItem(KEY)); if(x && x.teacher){ x.msgs = x.msgs || []; x.dirAck = x.dirAck || {}; return x; } }catch(e){}
+  if(MEM) return MEM;
+  return {teacher:{}, student:{}, comp:{}, notifs:[], msgs:[], dirAck:{}, sim:null};
+}
+var S = load();
+function save(){ MEM = S; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+var cur = null;
+try{ cur = JSON.parse(sessionStorage.getItem('fcom_sess')); }catch(e){}
+var ui = {loginRole:'head', tab:'overview', sec:null, err:'', selSec:null};
+
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function today(){
+  if(S.sim) return S.sim;
+  var r = iso(new Date());
+  return r < START ? START : (r > END ? END : r);
+}
+function fmt(s){ var d = new Date(s+'T00:00:00'); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear(); }
+function esc(x){ return String(x).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function unitById(id){ return UNITS.filter(function(u){return u.id===id;})[0]; }
+function tName(sec){ return TEACHERS[SEC_TEACHER[sec]].name; }
+
+function state(u, sec){
+  if(S.teacher[sec+'|'+u.id]) return 'done';
+  var t = today();
+  if(t > u.end) return 'late';
+  if(t >= u.start) return 'cur';
+  return 'up';
+}
+var SLBL = {done:'أُنجزت', late:'متأخرة', cur:'جارية', up:'قادمة'};
+var SCLS = {done:'done', late:'late', cur:'cur', up:'up'};
+function badge(st){ return '<span class="badge b-'+SCLS[st]+'">'+SLBL[st]+'</span>'; }
+function studCount(sec, uid){ var n=0; STUDS[sec].forEach(function(id){ if(S.student[id+'|'+uid]) n++; }); return n; }
+function reviewCount(sec, uid){ var n=0; STUDS[sec].forEach(function(id){ var r=S.student[id+'|'+uid]; if(r && r.review==='نعم') n++; }); return n; }
+function pct(a,b){ return b ? Math.round(a*100/b) : 0; }
+function secDoneCount(sec){ return UNITS.filter(function(u){ return S.teacher[sec+'|'+u.id]; }).length; }
+function lateGroups(secList){
+  var g = [];
+  UNITS.forEach(function(u){
+    Object.keys(TEACHERS).forEach(function(tid){
+      var secs = TEACHERS[tid].secs.filter(function(s){ return (!secList || secList.indexOf(s)>-1) && state(u,s)==='late'; });
+      if(secs.length) g.push({u:u, t:TEACHERS[tid], tid:tid, secs:secs});
+    });
+  });
+  return g;
+}
+
+/* ===================== أدوات الواجهة ===================== */
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._h); toast._h=setTimeout(function(){t.style.display='none';},2600); }
+function openModal(h,wide){ var b=document.getElementById('mbody'); b.innerHTML=h; b.style.maxWidth=wide?'680px':''; document.getElementById('modal').style.display='flex'; }
+function closeModal(){ document.getElementById('modal').style.display='none'; }
+function push(type, text, ref){ S.notifs.unshift({id:Date.now()+Math.random(), type:type, text:text, ref:ref||null, ts:new Date().toISOString(), read:false}); }
+function fmtTs(ts){ var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' — '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function setTab(t){ ui.tab=t; render(); }
+function setSec(s){ ui.sec=s; render(); }
+function setSim(v){ S.sim = v || null; save(); render(); }
+
+/* ===================== الدخول ===================== */
+var ROLES = [
+  {k:'head', ic:'🏛️', n:'رئيس القسم'},
+  {k:'teacher', ic:'👨‍🏫', n:'المدرس'},
+  {k:'student', ic:'🎓', n:'الطالب'},
+  {k:'director', ic:'📊', n:'مدير السنة الأولى'}
+];
+function pass4(id){ return 'FCOM#'+id.slice(-4); }
+function pickRole(r){ ui.loginRole=r; ui.err=''; render(); }
+function quick(u,p){ document.getElementById('lu').value=u; document.getElementById('lp').value=p; }
+function doLogin(){
+  var u = document.getElementById('lu').value.trim();
+  var p = document.getElementById('lp').value.trim();
+  var r = ui.loginRole, ok = null;
+  if(r==='director' && u===DIRECTOR.user && p===DIRECTOR.pass) ok = {role:'director', user:u, name:DIRECTOR.name};
+  if(r==='head' && u===HEAD.user && p===HEAD.pass) ok = {role:'head', user:u, name:HEAD.name};
+  if(r==='teacher' && TEACHERS[u] && TEACHERS[u].pass===p) ok = {role:'teacher', user:u, name:TEACHERS[u].name};
+  if(r==='student' && STUD_SEC[u] && pass4(u)===p) ok = {role:'student', user:u, sec:STUD_SEC[u], name:'الطالب '+u};
+  if(!ok){ ui.err='اسم المستخدم أو الرقم السري غير صحيح لهذا الدور.'; render(); return; }
+  cur = ok; try{ sessionStorage.setItem('fcom_sess', JSON.stringify(ok)); }catch(e){}
+  ui.err=''; ui.tab = r==='student' ? 'units' : (r==='teacher' ? 'secs' : 'overview'); ui.sec=null;
+  render();
+}
+function logout(){ if(DEMO && !TOUR){ demoExit(); return; } cur=null; try{ sessionStorage.removeItem('fcom_sess'); }catch(e){} ui.err=''; render(); }
+
+function renderLogin(){
+  var r = ui.loginRole;
+  var q = '';
+  if(r==='director') q = '<button class="chip" onclick="quick(\'director\',\'FCOM#DIR\')">تعبئة: مدير السنة الأولى</button>';
+  if(r==='head') q = '<button class="chip" onclick="quick(\'head\',\'FCOM#HEAD\')">تعبئة: رئيس القسم</button>';
+  if(r==='teacher') q = Object.keys(TEACHERS).map(function(id){ return '<button class="chip" onclick="quick(\''+id+'\',\''+TEACHERS[id].pass+'\')">تعبئة: '+TEACHERS[id].name+'</button>'; }).join('');
+  if(r==='student') q = SECS.map(function(s){ var id=STUDS[s][0]; return '<button class="chip" onclick="quick(\''+id+'\',\''+pass4(id)+'\')">'+s+'</button>'; }).join('');
+  return '<div class="login"><div class="lbox"><button class="langbtn" onclick="toggleLang()">'+langLabel()+'</button>'
+   + '<h1>نظام متابعة إنجاز الوحدات الدراسية</h1>'
+   + '<p class="sub">مهارات الاتصال للمسار الصحي (FCOM001) — جامعة حائل — السنة الأولى المشتركة للكليات الصحية والطبية<br>الفصل الثاني 1448هـ / 2027م (Spring2027-v4)</p>'
+   + '<div class="roles">'+ROLES.map(function(x){ return '<button class="role '+(r===x.k?'on':'')+'" onclick="pickRole(\''+x.k+'\')"><span class="ic">'+x.ic+'</span>'+x.n+'</button>'; }).join('')+'</div>'
+   + '<form onsubmit="doLogin();return false">'
+   + '<div class="field"><label>'+(r==='student'?'اسم المستخدم (الرقم الجامعي)':(r==='teacher'?'اسم المستخدم (الرقم الوظيفي)':'اسم المستخدم'))+'</label><input id="lu" autocomplete="username" inputmode="text" dir="ltr" style="text-align:right"></div>'
+   + '<div class="field"><label>الرقم السري</label><input id="lp" type="password" autocomplete="current-password" dir="ltr" style="text-align:right"></div>'
+   + (ui.err?'<div class="err">'+ui.err+'</div>':'')
+   + '<button class="btn" style="width:100%;padding:11px" type="submit">دخول</button></form>'
+   + '<div class="quick"><div class="muted" style="margin-bottom:6px">تعبئة سريعة للحسابات التجريبية'+(r==='student'?' (أول طالب في كل شعبة)':'')+':</div><div class="chips">'+q+'</div>'
+   + (r==='student'?'<div class="muted" style="margin-top:8px">الرقم السري للطالب: <b dir="ltr">FCOM#</b> + آخر 4 أرقام من رقمه الجامعي.</div>':'')
+   + '<div style="text-align:center;margin-top:12px"><button class="chip" type="button" onclick="openHelp(ui.loginRole)">كيف أدخل؟ مساعدة</button></div>'
+   + '<div style="text-align:center;margin-top:10px"><button class="btn green" type="button" onclick="tourStart()">🎬 تشغيل محاكاة النظام (جولة بمؤشر)</button><div class="muted" style="margin-top:4px">جولة تُريك أين يضغط كل مستخدم وماذا يختار، ببيانات تجريبية</div></div>'
+   + '</div></div></div>';
+}
+
+/* ===================== مكونات مشتركة ===================== */
+function header(sub){
+  var dateTool = (cur.role==='head' && !DEMO)
+    ? '<label class="muted" style="color:#fff">تاريخ اليوم (للمحاكاة):</label><input type="date" min="'+START+'" max="'+END+'" value="'+today()+'" onchange="setSim(this.value)">'
+    : '<span class="badge b-info">تاريخ اليوم: '+fmt(today())+'</span>';
+  return '<div class="hdr"><div><h1>FCOM001 — متابعة إنجاز الوحدات</h1><small>'+esc(cur.name)+' • '+sub+'</small></div><div class="tools"><button class="langbtn" onclick="toggleLang()">'+langLabel()+'</button>'+dateTool+(cur.role==='director'?'<button class="btn ghost" onclick="exportDirectorXlsx()">'+XICON+' تقرير Excel</button>':'')+(cur.role==='head'?'<button class="btn ghost" onclick="exportXlsx()">'+XICON+' تقرير Excel</button>':'')+'<button class="btn ghost" onclick="logout()">خروج</button></div></div>';
+}
+function tabs(list){
+  return '<div class="tabs">'+list.map(function(t){ return '<button class="tab '+(ui.tab===t[0]?'on':'')+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('')+'</div>';
+}
+function timelineHTML(){
+  var w = '<div class="card"><h3>الجدول الزمني — 15 أسبوعاً دراسياً (17 يناير – 7 يونيو 2027م)</h3><div class="scroll"><table class="wk"><tr><th>الأسبوع</th><th>من</th><th>إلى</th><th class="l">المحتوى والأحداث</th></tr>'
+   + WEEKS.map(function(x){ return '<tr class="'+x.k+'"><td>'+x.n+'</td><td>'+x.a+'</td><td>'+x.b+'</td><td class="l">'+x.t+'</td></tr>'; }).join('')
+   + '</table></div></div>';
+  var u = '<div class="card"><h3>الوحدات ومواعيد إنجازها</h3><div class="scroll"><table><tr><th>الوحدة</th><th>الأسابيع</th><th>الفترة</th><th class="l">المحتوى</th></tr>'
+   + UNITS.map(function(x){ return '<tr><td><b>'+x.id+'</b></td><td>'+x.weeks+'</td><td>'+x.label+'</td><td class="l">'+x.title+'</td></tr>'; }).join('')
+   + '</table></div></div>';
+  var g = '<div class="card"><h3>توزيع الدرجات</h3><div class="chips"><span class="badge b-info">اختبار قصير 10%</span><span class="badge b-info">منتصف الفصل 25%</span><span class="badge b-info">عروض تقديمية 10%</span><span class="badge b-info">الحضور 5%</span><span class="badge b-info">النهائي 50%</span></div></div>';
+  return u + w + g;
+}
+
+/* ===================== رئيس القسم ===================== */
+function notifHTML(list, withBtn){
+  if(!list.length) return '<div class="muted">لا توجد إشعارات.</div>';
+  return list.map(function(n){
+    var cls = n.read ? (n.type==='green'?'static-green':'static-red') : (n.type==='green'?'blink-green':'blink-red');
+    return '<div class="alert '+cls+'"><span>'+(n.type==='green'?'✅ ':'⚠️ ')+esc(n.text)+'<br><small style="font-weight:400">'+fmtTs(n.ts)+'</small></span>'
+      + (withBtn ? '<span>'+actBtn(n)+(!n.read ? '<button class="btn sec" onclick="readNotif(\''+n.id+'\')">تم الاطلاع</button>' : '')+'</span>' : '')+'</div>';
+  }).join('');
+}
+function actBtn(n){
+  if(n.type!=='red') return '';
+  var rf = n.ref;
+  if(!rf){ var m = /(U-\d\d) في الشعبة (M\d\d)/.exec(n.text); if(m) rf = {uid:m[1], sec:m[2]}; }
+  if(!rf) return '';
+  var c = S.comp[rf.sec+'|'+rf.uid];
+  if(c && c.status) return '<span class="badge b-done">تم الرد</span> ';
+  return '<button class="btn red" onclick="openAction(\''+SEC_TEACHER[rf.sec]+'\',\''+rf.sec+'\',\''+rf.uid+'\')">اتخاذ إجراء ✉️</button> ';
+}
+function openAction(tid, secs, uid){
+  ui.act = {tid:tid, secs:secs, uid:uid};
+  var c = S.comp[secs.split(',')[0]+'|'+uid];
+  var d = new Date(today()+'T00:00:00'); d.setDate(d.getDate()+7);
+  openModal('<h3>اتخاذ إجراء — '+uid+' / '+secs.replace(/,/g,'، ')+'</h3>'
+   + '<p class="muted">المدرس: '+TEACHERS[tid].name+(c && c.reason ? ' • السبب: '+esc(c.reason) : '')+'</p>'
+   + '<div class="field"><label>نوع الإجراء</label><select id="akind" onchange="actKind()"><option value="approve">اعتماد خطة التعويض</option><option value="revise">طلب خطة تعويض تفصيلية</option><option value="warn">تنبيه بالتأخر</option></select></div>'
+   + '<div class="field"><label>الموعد النهائي</label><input type="date" id="adl" value="'+iso(d)+'" onchange="actKind()"></div>'
+   + '<div class="field"><label>نص الرسالة (يمكنك تعديله)</label><textarea id="atext" rows="8"></textarea></div>'
+   + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn green" onclick="doAction()">إرسال للمدرس</button><button class="btn sec" onclick="copyMsg()">نسخ النص (واتساب/بريد)</button><button class="btn sec" onclick="closeModal()">إلغاء</button></div>');
+  document.getElementById('akind').value = c ? 'approve' : 'warn';
+  actKind();
+}
+function actKind(){
+  var c = ui.act, k = document.getElementById('akind').value, dl = document.getElementById('adl').value;
+  var name = TEACHERS[c.tid].name, secs = c.secs.replace(/,/g,'، '), u = unitById(c.uid);
+  if(LANG==='en'){
+    var eh='Dear Dr. '+TEACHERS[c.tid].name+',\nPeace be upon you and God\'s mercy and blessings,\n';
+    var ef='\n\nThank you for your cooperation.\nHead of Self-Development Skills Department — Course FCOM001';
+    var eb='';
+    if(k==='approve') eb='We have reviewed your request for a compensation plan for unit '+c.uid+' ('+T(u.label)+') in section(s): '+c.secs.replace(/,/g,', ')+'. The plan has been approved. We hope the unit will be completed and confirmed in the tracking system by no later than '+T(fmt(dl))+'.';
+    if(k==='revise') eb='Regarding your request for a compensation plan for unit '+c.uid+' in section(s): '+c.secs.replace(/,/g,', ')+', please provide us with the detailed plan (make-up lecture dates and the implementation method) by no later than '+T(fmt(dl))+' so that it can be approved.';
+    if(k==='warn') eb='We inform you that the completion date of unit '+c.uid+' ('+T(fmt(u.end))+') has passed and no completion confirmation has been recorded in the system for section(s): '+c.secs.replace(/,/g,', ')+'. Please confirm completion or submit a compensation plan request by no later than '+T(fmt(dl))+'.';
+    document.getElementById('atext').value = eh+eb+ef; return;
+  }
+  var head = 'الأستاذ/ '+name+' المحترم،\nالسلام عليكم ورحمة الله وبركاته،\n';
+  var foot = '\n\nشاكرين لكم تعاونكم.\nرئيس قسم مهارات تطوير الذات — مقرر FCOM001';
+  var body = '';
+  if(k==='approve') body = 'تم الاطلاع على طلبكم خطة التعويض للوحدة '+c.uid+' ('+u.label+') في الشعبة/الشعب: '+secs+'، وقد اعتُمدت الخطة. نأمل إنجاز الوحدة وتأكيدها في نظام المتابعة في موعد أقصاه '+fmt(dl)+'.';
+  if(k==='revise') body = 'بخصوص طلبكم خطة التعويض للوحدة '+c.uid+' في الشعبة/الشعب: '+secs+'، نرجو تزويدنا بالخطة التفصيلية (مواعيد المحاضرات التعويضية وآلية التنفيذ) في موعد أقصاه '+fmt(dl)+' ليتسنى اعتمادها.';
+  if(k==='warn') body = 'نفيدكم بأن موعد إنجاز الوحدة '+c.uid+' ('+fmt(u.end)+') قد انتهى ولم يُسجَّل تأكيد إتمامها في النظام للشعبة/الشعب: '+secs+'. نرجو تأكيد الإتمام أو رفع طلب خطة تعويض في موعد أقصاه '+fmt(dl)+'.';
+  document.getElementById('atext').value = head+body+foot;
+}
+function copyMsg(){
+  var ta = document.getElementById('atext'); ta.select();
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){toast('تم نسخ النص');}, function(){ document.execCommand('copy'); toast('تم نسخ النص'); }); }
+    else { document.execCommand('copy'); toast('تم نسخ النص'); }
+  }catch(e){ toast('تعذر النسخ تلقائياً — حدّد النص وانسخه'); }
+}
+function doAction(){
+  S = load();
+  var c = ui.act, kind = document.getElementById('akind').value, text = document.getElementById('atext').value.trim(), dl = document.getElementById('adl').value;
+  if(!text){ toast('اكتب نص الرسالة'); return; }
+  S.msgs.unshift({id:String(Date.now()), to:c.tid, kind:kind, secs:c.secs, uid:c.uid, text:text, ts:new Date().toISOString(), read:false});
+  c.secs.split(',').forEach(function(sec){
+    var key = sec+'|'+c.uid;
+    if(S.comp[key] && !S.comp[key].status){
+      S.comp[key].status = kind==='approve' ? 'approved' : (kind==='revise' ? 'revise' : 'replied');
+      if(kind==='approve') S.comp[key].deadline = dl;
+    }
+    S.notifs.forEach(function(n){ if(n.type==='red' && n.text.indexOf(c.uid+' في الشعبة '+sec)>-1) n.read = true; });
+  });
+  save(); closeModal(); toast('أُرسلت الرسالة إلى المدرس'); render();
+}
+function readMsg(id){ S.msgs.forEach(function(m){ if(m.id===id) m.read = true; }); save(); render(); }
+function sentLog(){
+  if(!S.msgs.length) return '';
+  return '<div class="card"><h3>الرسائل المرسلة إلى المدرسين</h3>'+S.msgs.map(function(m){
+    return '<div class="unit"><div class="top"><div><b>'+TEACHERS[m.to].name+'</b> — '+m.uid+' / '+m.secs.replace(/,/g,'، ')+'<div class="muted">'+fmtTs(m.ts)+'</div></div><span class="badge b-'+(m.read?'done':'cur')+'">'+(m.read?'اطّلع المدرس':'لم يطّلع بعد')+'</span></div><div style="white-space:pre-wrap;margin-top:6px;font-size:14px">'+esc(m.text)+'</div></div>';
+  }).join('')+'</div>';
+}
+function readNotif(id){ S.notifs.forEach(function(n){ if(String(n.id)===String(id)) n.read=true; }); save(); render(); }
+function readAll(){ S.notifs.forEach(function(n){ n.read=true; }); save(); render(); }
+function resetAll(){
+  openModal('<h3>إعادة ضبط البيانات التجريبية</h3><p>سيتم حذف كل تأكيدات المدرسين والطلاب والإشعارات. هل أنت متأكد؟</p><div style="display:flex;gap:8px"><button class="btn red" onclick="doReset()">نعم، احذف</button><button class="btn sec" onclick="closeModal()">إلغاء</button></div>');
+}
+function doReset(){ S={teacher:{},student:{},comp:{},notifs:[],msgs:[],dirAck:{},sim:S.sim}; save(); closeModal(); toast('تمت إعادة الضبط'); render(); }
+
+function alertsBlock(){
+  var h = '';
+  var unread = S.notifs.filter(function(n){ return !n.read; });
+  h += unread.slice(0,4).map(function(n){ return notifHTML([n], true); }).join('');
+  if(unread.length>4) h += '<div class="muted" style="margin-bottom:8px">+ '+(unread.length-4)+' إشعارات أخرى غير مقروءة في تبويب «الإشعارات».</div>';
+  lateGroups().forEach(function(g){
+    h += '<div class="alert blink-red"><span>⚠️ تأخر المدرس '+g.t.name+' عن إنهاء '+g.u.id+' (الموعد '+fmt(g.u.end)+') في الشعب: '+g.secs.join('، ')+'</span><button class="btn red" onclick="openAction(\''+g.tid+'\',\''+g.secs.join(',')+'\',\''+g.u.id+'\')">مراسلة المدرس ✉️</button></div>';
+  });
+  return h;
+}
+function renderHead(){
+  var total = SECS.length*UNITS.length, done = 0, studDue = 0, studDone = 0, late = 0;
+  SECS.forEach(function(s){ UNITS.forEach(function(u){
+    if(S.teacher[s+'|'+u.id]) done++;
+    if(state(u,s)==='late') late++;
+    if(today() >= u.start){ studDue += STUDS[s].length; studDone += studCount(s,u.id); }
+  }); });
+  var allStud = SECS.reduce(function(a,s){return a+STUDS[s].length;},0);
+  var unread = S.notifs.filter(function(n){return !n.read;}).length;
+  var curUnits = UNITS.filter(function(u){ return today()>=u.start && today()<=u.end; }).map(function(u){return u.id;}).join('، ') || '—';
+  var kp = '<div class="grid kpis" style="margin-bottom:14px">'
+   + '<div class="kpi"><b>'+pct(done,total)+'%</b><span>إنجاز المدرسين ('+done+' من '+total+' وحدة-شعبة)</span></div>'
+   + '<div class="kpi"><b>'+pct(studDone,studDue)+'%</b><span>تأكيد الطلاب للوحدات التي بدأت ('+studDone+')</span></div>'
+   + '<div class="kpi"><b style="color:'+(late?'var(--red)':'var(--green)')+'">'+late+'</b><span>وحدات-شعب متأخرة</span></div>'
+   + '<div class="kpi"><b>'+curUnits+'</b><span>الوحدة الجارية الآن</span></div>'
+   + '<div class="kpi"><b>'+allStud+'</b><span>إجمالي الطلاب في '+SECS.length+' شعبة</span></div></div>';
+  var body = '';
+  if(ui.tab==='overview') body = overviewTab();
+  if(ui.tab==='units') body = unitsTab();
+  if(ui.tab==='sections') body = sectionsTab();
+  if(ui.tab==='notifs') body = '<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><h3>سجل الإشعارات</h3><div style="display:flex;gap:6px"><button class="btn sec" onclick="readAll()">تعليم الكل كمقروء</button><button class="btn red" onclick="resetAll()">إعادة ضبط البيانات</button></div></div>'+notifHTML(S.notifs,true)+'</div>'+sentLog();
+  if(ui.tab==='timeline') body = timelineHTML();
+  return '<div class="wrap">'+header('رئيس القسم — كل الشعب M01–M14')
+   + alertsBlock() + kp
+   + tabs([['overview','نظرة عامة'],['units','الوحدات'],['sections','الشعب والطلاب'],['notifs','الإشعارات'+(unread?' ('+unread+')':'')],['timeline','الجدول الزمني']])
+   + body + '</div>';
+}
+function overviewTab(){
+  var h = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><h3 style="margin:0">مصفوفة إنجاز الوحدات حسب الشعبة</h3><button class="btn green" onclick="exportXlsx()">'+XICON+' تنزيل التقرير (Excel)</button></div><div class="muted" style="margin-bottom:8px">الخلية: حالة المدرس + عدد الطلاب المؤكدين</div><div class="scroll"><table><tr><th>الشعبة</th><th>المدرس</th><th>الطلاب</th>'
+   + UNITS.map(function(u){ return '<th>'+u.id+'</th>'; }).join('')+'<th>الإنجاز</th></tr>';
+  SECS.forEach(function(s){
+    h += '<tr><td><b>'+s+'</b></td><td class="l">'+tName(s)+'</td><td>'+STUDS[s].length+'</td>';
+    UNITS.forEach(function(u){
+      var st = state(u,s);
+      h += '<td><span class="cell c-'+st+'">'+SLBL[st]+(st==='up'?'':'<br>'+studCount(s,u.id)+'/'+STUDS[s].length)+'</span></td>';
+    });
+    h += '<td><div class="bar"><i style="width:'+pct(secDoneCount(s),UNITS.length)+'%"></i></div>'+secDoneCount(s)+'/8</td></tr>';
+  });
+  return h + '</table></div></div>';
+}
+function unitsTab(){
+  return UNITS.map(function(u){
+    var done = SECS.filter(function(s){ return S.teacher[s+'|'+u.id]; }).length;
+    var sd=0, tot=0, rv=0; SECS.forEach(function(s){ sd+=studCount(s,u.id); tot+=STUDS[s].length; rv+=reviewCount(s,u.id); });
+    return '<div class="unit"><div class="top"><div><b>'+u.id+'</b> — '+u.title+'<div class="muted">'+u.weeks+' • '+u.label+' • الموعد النهائي '+fmt(u.end)+'</div></div></div>'
+     + '<div style="margin:8px 0"><div class="muted">تأكيد المدرسين: '+done+' / '+SECS.length+'</div><div class="bar"><i style="width:'+pct(done,SECS.length)+'%"></i></div>'
+     + '<div class="muted" style="margin-top:6px">تأكيد الطلاب: '+sd+' / '+tot+' ('+pct(sd,tot)+'%) • طلبوا المراجعة: '+rv+'</div></div>'
+     + '<div class="chips">'+SECS.map(function(s){ var st=state(u,s); return '<span class="cell c-'+st+'" style="padding:3px 10px">'+s+'</span>'; }).join('')+'</div></div>';
+  }).join('');
+}
+function sectionsTab(){
+  if(!ui.sec) ui.sec = SECS[0];
+  var s = ui.sec;
+  var h = '<div class="card"><div class="chips" style="margin-bottom:10px">'+SECS.map(function(x){ return '<button class="chip '+(x===s?'on':'')+'" onclick="setSec(\''+x+'\')">'+x+'</button>'; }).join('')+'</div>';
+  h += '<h3>الشعبة '+s+' — المدرس: '+tName(s)+' — '+STUDS[s].length+' طالباً</h3>'
+    + '<div class="scroll"><table><tr><th>#</th><th>الرقم الجامعي</th>'+UNITS.map(function(u){return '<th>'+u.id+'</th>';}).join('')+'<th>الإنجاز</th></tr>'
+    + '<tr><td colspan="2"><b>تأكيد المدرس</b></td>'+UNITS.map(function(u){ var st=state(u,s); return '<td><span class="cell c-'+st+'">'+SLBL[st]+'</span></td>'; }).join('')+'<td>'+secDoneCount(s)+'/8</td></tr>';
+  STUDS[s].forEach(function(id,i){
+    var n=0;
+    h += '<tr><td>'+(i+1)+'</td><td dir="ltr">'+id+'</td>'+UNITS.map(function(u){
+      var r = S.student[id+'|'+u.id]; if(r) n++;
+      return '<td>'+(r?'<span class="cell c-done">✔'+(r.review==='نعم'?' • مراجعة':'')+'</span>':'<span class="cell c-up">—</span>')+'</td>';
+    }).join('')+'<td>'+n+'/8</td></tr>';
+  });
+  return h+'</table></div></div>';
+}
+
+/* ===================== المدرس ===================== */
+function renderTeacher(){
+  var T = TEACHERS[cur.user];
+  if(!ui.sec || T.secs.indexOf(ui.sec)<0) ui.sec = T.secs[0];
+  var s = ui.sec, h = welcome('teacher');
+  S.msgs.filter(function(m){ return m.to===cur.user; }).slice(0,5).forEach(function(m){
+    var cls = m.read ? 'static-green' : (m.kind==='approve' ? 'blink-green' : 'blink-red');
+    h += '<div class="alert '+cls+'"><span>✉️ رسالة من رئيس القسم — '+m.uid+' / '+m.secs.replace(/,/g,'، ')+'<br><span style="font-weight:400;white-space:pre-wrap;font-size:14px">'+esc(m.text)+'</span><br><small style="font-weight:400">'+fmtTs(m.ts)+'</small></span>'
+      + (m.read ? '' : '<button class="btn sec" onclick="readMsg(\''+m.id+'\')">تم الاطلاع</button>')+'</div>';
+  });
+  lateGroups(T.secs).forEach(function(g){
+    h += '<div class="alert static-red">⚠️ '+g.u.id+' تجاوزت موعدها ('+fmt(g.u.end)+') في الشعب: '+g.secs.join('، ')+' — يرجى التأكيد أو طلب خطة تعويض.</div>';
+  });
+  var total = T.secs.length*UNITS.length, done=0;
+  T.secs.forEach(function(x){ done += secDoneCount(x); });
+  h += '<div class="grid kpis" style="margin-bottom:14px"><div class="kpi"><b>'+T.secs.length+'</b><span>عدد شعبك</span></div><div class="kpi"><b>'+pct(done,total)+'%</b><span>إنجازك ('+done+' من '+total+')</span></div></div>';
+  h += tabs([['secs','شعبي ووحداتي'],['timeline','الجدول الزمني']]);
+  if(ui.tab==='timeline') return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+timelineHTML()+'</div>'+waBtn()+helpBtn('teacher');
+  h += '<div class="card"><div class="chips" style="margin-bottom:10px">'+T.secs.map(function(x){ return '<button class="chip '+(x===s?'on':'')+'" onclick="setSec(\''+x+'\')">'+x+'</button>'; }).join('')+'</div>'
+    + '<h3>الشعبة '+s+' — '+STUDS[s].length+' طالباً</h3>';
+  UNITS.forEach(function(u){
+    var key = s+'|'+u.id, st = state(u,s), tc = S.teacher[key], cp = S.comp[key];
+    var sc = studCount(s,u.id), rc = reviewCount(s,u.id);
+    h += '<div class="unit"><div class="top"><div><b>'+u.id+'</b> — '+u.title+'<div class="muted">'+u.weeks+' • '+u.label+' • الموعد النهائي '+fmt(u.end)+'</div></div>'+badge(st)+'</div>'
+      + '<div class="muted" style="margin-top:6px">تأكيد الطلاب: '+sc+' / '+STUDS[s].length+' ('+pct(sc,STUDS[s].length)+'%) • طلبوا المراجعة: '+rc+'</div>'
+      + '<div class="acts">';
+    if(tc){
+      h += '<button class="btn green" disabled>✔ تم التأكيد '+fmtTs(tc.ts)+'</button>';
+    } else {
+      h += '<button class="btn green" '+(st==='up'?'disabled title="لم تبدأ الوحدة بعد"':'')+' onclick="askTeacher(\''+s+'\',\''+u.id+'\')">تأكيد إتمام الوحدة</button>';
+      if(cp) h += '<button class="btn red" disabled>طُلبت خطة تعويض '+fmtTs(cp.ts)+'</button>'
+        + (cp.status==='approved' ? ' <span class="badge b-done">اعتُمدت الخطة — الموعد '+fmt(cp.deadline)+'</span>' : (cp.status==='revise' ? ' <span class="badge b-cur">مطلوب تفاصيل أكثر</span>' : ''));
+      else h += '<button class="btn red" '+(st==='up'?'disabled':'')+' onclick="askComp(\''+s+'\',\''+u.id+'\')">طلب خطة تعويض</button>';
+    }
+    h += '</div></div>';
+  });
+  h += '</div>';
+  return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+'</div>'+waBtn()+helpBtn('teacher');
+}
+function askTeacher(sec, uid){
+  if(S.teacher[sec+'|'+uid]) return;
+  openModal('<h3>تأكيد إتمام الوحدة</h3><p>سيتم تأكيد إتمام <b>'+uid+'</b> للشعبة <b>'+sec+'</b>. هذا الإجراء يتم مرة واحدة فقط ولا يمكن التراجع عنه، وسيصل إشعار لرئيس القسم.</p><div style="display:flex;gap:8px"><button class="btn green" onclick="doTeacher(\''+sec+'\',\''+uid+'\')">تأكيد نهائي</button><button class="btn sec" onclick="closeModal()">إلغاء</button></div>');
+}
+function doTeacher(sec, uid){
+  S = load(); var key = sec+'|'+uid;
+  if(S.teacher[key]){ closeModal(); toast('تم التأكيد مسبقاً'); render(); return; }
+  S.teacher[key] = {ts:new Date().toISOString(), by:cur.user};
+  push('green', 'أكّد المدرس '+TEACHERS[cur.user].name+' إتمام '+uid+' للشعبة '+sec+'.');
+  save(); closeModal(); toast('تم تأكيد إتمام الوحدة'); render();
+}
+function askComp(sec, uid){
+  openModal('<h3>طلب خطة تعويض</h3><p>الوحدة <b>'+uid+'</b> — الشعبة <b>'+sec+'</b></p><div class="field"><label>سبب التأخر (اختياري)</label><textarea id="cmr" rows="3"></textarea></div><div style="display:flex;gap:8px"><button class="btn red" onclick="doComp(\''+sec+'\',\''+uid+'\')">إرسال الطلب</button><button class="btn sec" onclick="closeModal()">إلغاء</button></div>');
+}
+function doComp(sec, uid){
+  S = load(); var key = sec+'|'+uid;
+  if(S.comp[key] || S.teacher[key]){ closeModal(); render(); return; }
+  var r = (document.getElementById('cmr').value||'').trim();
+  S.comp[key] = {ts:new Date().toISOString(), reason:r, by:cur.user};
+  push('red', 'طلب المدرس '+TEACHERS[cur.user].name+' خطة تعويض للوحدة '+uid+' في الشعبة '+sec+(r?' — السبب: '+r:'')+'.');
+  save(); closeModal(); toast('أُرسل طلب خطة التعويض'); render();
+}
+
+/* ===================== الطالب ===================== */
+function renderStudent(){
+  var sec = cur.sec, id = cur.user, n = 0;
+  UNITS.forEach(function(u){ if(S.student[id+'|'+u.id]) n++; });
+  var h = welcome('student') + '<div class="grid kpis" style="margin-bottom:14px"><div class="kpi"><b>'+sec+'</b><span>شعبتك — المدرس: '+tName(sec)+'</span></div>'
+    + '<div class="kpi"><b>'+n+' / 8</b><span>وحدات أكّدت إتمامها</span><div class="bar" style="margin-top:6px"><i style="width:'+pct(n,8)+'%"></i></div></div></div>';
+  h += tabs([['units','وحداتي'],['timeline','الجدول الزمني']]);
+  if(ui.tab==='timeline') return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+timelineHTML()+'</div>'+helpBtn('student');
+  UNITS.forEach(function(u){
+    var key = id+'|'+u.id, mine = S.student[key], tc = S.teacher[sec+'|'+u.id], st = state(u,sec);
+    var started = today() >= u.start;
+    h += '<div class="unit"><div class="top"><div><b>'+u.id+'</b> — '+u.title+'<div class="muted">'+u.weeks+' • '+u.label+'</div></div>'
+      + (tc?'<span class="badge b-done">المدرس أكّد الإتمام</span>':'<span class="badge b-'+(started?'cur':'up')+'">'+(started?'قيد التدريس':'قادمة')+'</span>')+'</div>'
+      + '<div class="acts">'
+      + (mine ? '<button class="btn green" disabled>✔ أكّدت الإتمام — مراجعة: '+mine.review+'</button>'
+              : '<button class="btn" '+(started?'':'disabled title="لم تبدأ الوحدة بعد"')+' onclick="askStud(\''+u.id+'\')">تأكيد إتمام الوحدة</button>')
+      + '</div></div>';
+  });
+  return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+'</div>'+helpBtn('student');
+}
+function askStud(uid){
+  if(S.student[cur.user+'|'+uid]) return;
+  openModal('<h3>تأكيد إتمام '+uid+'</h3><p>هل تحتاج إلى مراجعة هذه الوحدة؟</p><div class="radios"><label><input type="radio" name="rv" value="لا" checked>لا</label><label><input type="radio" name="rv" value="نعم">نعم</label></div><div class="muted" style="margin-bottom:10px">يتم التأكيد مرة واحدة فقط لكل وحدة.</div><div style="display:flex;gap:8px"><button class="btn" onclick="doStud(\''+uid+'\')">تأكيد</button><button class="btn sec" onclick="closeModal()">إلغاء</button></div>');
+}
+function doStud(uid){
+  S = load(); var key = cur.user+'|'+uid;
+  if(S.student[key]){ closeModal(); render(); return; }
+  var v = document.querySelector('input[name=rv]:checked');
+  S.student[key] = {ts:new Date().toISOString(), review: v ? v.value : 'لا'};
+  save(); closeModal(); toast('تم تسجيل تأكيدك'); render();
+}
+
+
+/* ===================== مركز المساعدة ===================== */
+var HELP={
+ student:{title:'الطالب',
+  quick:[
+   ['سجّل الدخول','اختر أيقونة «الطالب»، واكتب رقمك الجامعي كاسم مستخدم، والرقم السري هو FCOM# متبوعاً بآخر 4 أرقام من رقمك الجامعي.'],
+   ['اعرف وحداتك','ستجد 8 وحدات (U-01 إلى U-08). تحت كل وحدة موعدها وحالتها: قيد التدريس أو قادمة أو أكّد المدرس الإتمام.'],
+   ['أكّد إتمام الوحدة','بعد أن تنهي دراسة الوحدة اضغط «تأكيد إتمام الوحدة»، ثم أجب عن سؤال: هل تحتاج إلى مراجعة؟ (لا / نعم).'],
+   ['تذكّر','التأكيد يتم مرة واحدة فقط لكل وحدة، ويُقفل الزر بعده ولا يمكن التراجع.'],
+   ['الجدول الزمني','من تبويب «الجدول الزمني» تجد أسابيع الدراسة والإجازات والاختبارات.']],
+  faq:[
+   ['لماذا زر «تأكيد إتمام الوحدة» معطّل؟','يكون معطلاً في حالتين: الوحدة لم يبدأ موعدها بعد، أو أنك أكّدتها سابقاً. ينفتح الزر تلقائياً عند بداية موعد الوحدة.'],
+   ['أخطأت في إجابة «هل تحتاج مراجعة؟» فهل أعدّلها؟','لا يمكن التعديل من حسابك لأن التأكيد يُقفل نهائياً. أخبر مدرس شعبتك ليعرف ذلك.'],
+   ['ماذا يفيد سؤال المراجعة؟','يساعد مدرسك على معرفة الوحدات التي يحتاج فيها عدد من الطلاب إلى إعادة أو شرح إضافي.'],
+   ['ماذا تعني عبارة «المدرس أكّد الإتمام»؟','تعني أن مدرس شعبتك أنهى تدريس الوحدة وسجّل ذلك في النظام. وهذا لا يغني عن تأكيدك أنت.'],
+   ['من يرى تأكيداتي؟','يطّلع مدرس شعبتك ورئيس القسم على حالة التأكيد، ولا يراها بقية الطلاب.'],
+   ['نسيت الرقم السري، ماذا أفعل؟','الرقم السري هو FCOM# ثم آخر 4 أرقام من رقمك الجامعي. مثال: رقم 202600706 رقمه السري FCOM#0706.'],
+   ['لا يقبل النظام رقمي الجامعي','تأكد أن اختيارك أيقونة «الطالب»، وأنك كتبت الرقم بلا مسافات. إن استمرت المشكلة فتواصل مع مدرس شعبتك لأن الدخول يقتصر على الطلاب المسجلين في الشعب.'],
+   ['هل أستطيع الدخول على شعبة غير شعبتي؟','لا. كل طالب يرى شعبته فقط.']]},
+ teacher:{title:'المدرس',
+  quick:[
+   ['سجّل الدخول','اختر أيقونة «المدرس»، واكتب رقمك الوظيفي كاسم مستخدم مع رقمك السري.'],
+   ['اختر الشعبة','تظهر شعبك المسندة إليك كأزرار في أعلى البطاقة. اضغط الشعبة لعرض وحداتها الثماني.'],
+   ['تابع الطلاب','تحت كل وحدة تجد عدد الطلاب الذين أكدوا الإتمام ونسبتهم، وعدد من طلب المراجعة.'],
+   ['أكّد إتمام الوحدة','عند انتهاء تدريس الوحدة اضغط «تأكيد إتمام الوحدة». يتم ذلك مرة واحدة لكل وحدة في كل شعبة، وبعده يصل إشعار أخضر لرئيس القسم.'],
+   ['عند التأخر','إن تأخرت في وحدة فاضغط «طلب خطة تعويض» واكتب السبب. يصل لرئيس القسم إشعار، وسيظهر رده في أعلى صفحتك.']],
+  faq:[
+   ['متى يعمل زر «تأكيد إتمام الوحدة»؟','يعمل من بداية موعد الوحدة. قبل ذلك يكون معطلاً لأن الوحدة قادمة.'],
+   ['هل أستطيع التراجع بعد التأكيد؟','لا. التأكيد نهائي ويُقفل الزر. إن حدث خطأ فتواصل مع رئيس القسم.'],
+   ['متى تظهر الوحدة «متأخرة»؟','عندما ينتهي موعد الوحدة دون أن تؤكد إتمامها. يظهر ذلك لك ولرئيس القسم.'],
+   ['متى أستخدم «طلب خطة تعويض»؟','عندما لم تنجز الوحدة في موعدها. يصل رئيس القسم إشعار أحمر، ويرد باعتماد الخطة أو طلب تفاصيل أو تنبيه.'],
+   ['هل أستطيع تأكيد الوحدة بعد طلب خطة التعويض؟','نعم. بقاء زر التأكيد متاحاً يسمح لك بتأكيد الإتمام بعد تنفيذ خطة التعويض.'],
+   ['أين أجد رد رئيس القسم؟','تظهر رسالته في أعلى صفحتك. اضغط «تم الاطلاع» بعد قراءتها.'],
+   ['ماذا تعني نسبة تأكيد الطلاب؟','هي عدد الطلاب الذين أكدوا إتمام الوحدة مقسوماً على عدد طلاب الشعبة. وهي مؤشر مساعد ولا تغني عن تأكيدك.'],
+   ['هل أرى شعباً غير شعبي؟','لا. تظهر لك الشعب المسندة إليك فقط.'],
+   ['كيف أستفسر عن النظام؟','استخدم زر واتساب الأخضر أسفل يسار الصفحة وسيفتح محادثة للاستفسار.']]},
+ head:{title:'رئيس القسم',
+  quick:[['الدخول','اختر «رئيس القسم»، واستخدم زر التعبئة السريعة للحساب التجريبي.']],
+  faq:[['من يستطيع رؤية كل الشعب؟','رئيس القسم فقط، أما المدرس فيرى شعبه والطالب شعبته.']]}
+};
+var HELP_TRB=[
+ ['الصفحة تظهر فارغة','افتح الرابط من متصفح Safari أو Chrome. لا تفتح الملف من معاينة واتساب أو من تطبيق الملفات لأنها لا تشغّل الصفحات التفاعلية.'],
+ ['لا يظهر تأكيدي لدى رئيس القسم أو المدرس','في هذه النسخة التجريبية تُحفظ البيانات داخل متصفح كل جهاز. لذلك لا يرى جهاز بيانات جهاز آخر. المطلوب للتشغيل الفعلي ربط النظام بقاعدة بيانات مشتركة.'],
+ ['اختفت تأكيداتي بعد تغيير الجهاز أو مسح بيانات المتصفح','لأن الحفظ محلي في المتصفح. استخدم الجهاز والمتصفح نفسيهما، ولا تمسح بيانات الموقع أثناء التجربة.'],
+ ['الأزرار لا تستجيب','حدّث الصفحة، وتأكد من اتصالك بالإنترنت. على الآيفون افتح الرابط في Safari.'],
+ ['كيف أضيف النظام على شاشة الجوال؟','في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي Chrome على أندرويد اضغط القائمة ثم «إضافة إلى الشاشة الرئيسية».']
+];
+function helpWelcomeSeen(role){ if(typeof TOUR!=='undefined' && TOUR) return true; try{ return localStorage.getItem('fcom_help_'+role)==='1'; }catch(e){ return !!(window.__hs&&window.__hs[role]); } }
+function helpWelcomeDismiss(role){ try{ localStorage.setItem('fcom_help_'+role,'1'); }catch(e){ (window.__hs=window.__hs||{})[role]=1; } }
+function welcome(role){
+  if(helpWelcomeSeen(role)) return '';
+  return '<div class="alert" style="background:#e0f2fe;border:2px solid #0284c7;color:#0c4a6e"><span>مرحباً بك في النظام. هل هذه أول مرة تستخدمه؟ جولة سريعة تشرح لك الخطوات.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="welcomeGo(\''+role+'\')">ابدأ الجولة</button><button class="btn sec" onclick="welcomeSkip(\''+role+'\')">لاحقاً</button></span></div>';
+}
+function welcomeGo(role){ helpWelcomeDismiss(role); render(); openHelp(role,'quick'); }
+function welcomeSkip(role){ helpWelcomeDismiss(role); render(); }
+function helpBtn(role){ return '<button class="help-fab" onclick="openHelp(\''+role+'\')" aria-label="مركز المساعدة"><span>؟</span>مساعدة</button>'; }
+function openHelp(role,tab){
+  if(!HELP[role]) role='student';
+  ui.help={role:role,tab:tab||'quick',q:''};
+  var H=HELP[role], foot='';
+  if(role==='teacher') foot='<div class="hnote">للاستفسار عن النظام: <a href="https://wa.me/966583306098" target="_blank" rel="noopener"><b dir="ltr">0583306098</b> واتساب</a></div>';
+  else if(role==='student' && cur && cur.sec) foot='<div class="hnote">إن لم تجد إجابتك فتواصل مع مدرس شعبتك: <b>'+esc(tName(cur.sec))+'</b>.</div>';
+  else foot='<div class="hnote">إن لم تجد إجابتك فتواصل مع مدرس شعبتك أو مع قسم مهارات تطوير الذات.</div>';
+  openModal('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">مركز المساعدة — '+H.title+'</h3><button class="btn sec" onclick="closeModal()" aria-label="إغلاق">إغلاق</button></div>'
+   +'<div class="field" style="margin:10px 0 8px"><input id="hq" type="search" placeholder="ابحث في المساعدة…" oninput="helpSearch(this.value)" autocomplete="off"></div>'
+   +'<div class="chips" id="htabs" style="margin-bottom:10px"></div><div id="hlist"></div>'+foot, true);
+  helpList();
+}
+function helpSearch(v){ ui.help.q=(v||'').trim(); helpList(); }
+function helpTab(t){ ui.help.tab=t; ui.help.q=''; var i=document.getElementById('hq'); if(i) i.value=''; helpList(); }
+function helpItem(q,a,step){ return '<details class="hq'+(step?' step':'')+'"><summary>'+q+'</summary><div>'+a+'</div></details>'; }
+function helpList(){
+  var st=ui.help, H=HELP[st.role], tabs=[['quick','البداية السريعة'],['faq','أسئلة شائعة'],['trb','حل المشكلات']];
+  document.getElementById('htabs').innerHTML = st.q ? '<span class="muted">نتائج البحث عن «'+esc(st.q)+'»</span>' : tabs.map(function(t){ return '<button class="chip '+(st.tab===t[0]?'on':'')+'" onclick="helpTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('');
+  var items=[];
+  if(st.q){
+    var q=st.q.toLowerCase();
+    H.quick.forEach(function(x,i){ items.push([(i+1)+'. '+x[0],x[1],true]); });
+    H.faq.forEach(function(x){ items.push([x[0],x[1],false]); });
+    HELP_TRB.forEach(function(x){ items.push([x[0],x[1],false]); });
+    items=items.filter(function(x){ return (x[0]+' '+x[1]).toLowerCase().indexOf(q)>-1; });
+    document.getElementById('hlist').innerHTML = items.length ? items.map(function(x){ return helpItem(x[0],x[1],x[2]); }).join('') : '<div class="muted" style="padding:10px">لا توجد نتائج. جرّب كلمة أخرى مثل: تأكيد، مراجعة، الدخول.</div>';
+    return;
+  }
+  if(st.tab==='quick') items=H.quick.map(function(x,i){ return helpItem((i+1)+'. '+x[0],x[1],true); });
+  else if(st.tab==='faq') items=H.faq.map(function(x){ return helpItem(x[0],x[1],false); });
+  else items=HELP_TRB.map(function(x){ return helpItem(x[0],x[1],false); });
+  document.getElementById('hlist').innerHTML=items.join('');
+  if(st.tab==='quick'){ var d=document.querySelector('#hlist details'); if(d) d.open=true; }
+}
+
+/* ===================== تقرير Excel ===================== */
+function waBtn(){ return '<a class="wa" href="https://wa.me/966583306098" target="_blank" rel="noopener" aria-label="استفسار عبر واتساب على الرقم 0583306098"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg><span>استفسار واتساب<br><b dir="ltr" style="font-size:13px">0583306098</b></span></a>'; }
+var XICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 9v12"/></svg>';
+var X={teal:'FF0F6B6E',dark:'FF0A4F52',light:'FFE6F4F4',line:'FFBFC9CF'};
+var XS={done:{fill:'FFC6EFCE',font:'FF006100'},late:{fill:'FFFFC7CE',font:'FF9C0006'},cur:{fill:'FFFFEB9C',font:'FF9C5700'},up:{fill:'FFF2F2F2',font:'FF7F7F7F'}};
+function xBorder(){ var s={style:'thin',color:{argb:X.line}}; return {top:s,left:s,bottom:s,right:s}; }
+function xPaint(c,fill,font,bold,size){
+  c.fill={type:'pattern',pattern:'solid',fgColor:{argb:fill}};
+  c.font={name:'Arial',size:size||11,bold:!!bold,color:{argb:font}};
+  c.alignment={horizontal:'center',vertical:'middle',readingOrder:'rtl',wrapText:true};
+  c.border=xBorder();
+}
+function xBanner(ws,range,text,fill,font,size,bold,h){
+  ws.mergeCells(range);
+  var c=ws.getCell(range.split(':')[0]); c.value=text;
+  xPaint(c,fill,font,bold,size); c.border={};
+  ws.getRow(+range.match(/\d+/)[0]).height=h;
+}
+function loadScript(src){ return new Promise(function(res,rej){ var s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=function(){ rej(new Error('load')); }; document.head.appendChild(s); }); }
+async function saveFile(name, blob){
+  try{
+    var dl=(window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+    if(dl){ await dl.save({filename:name,data:blob}); toast('تم حفظ التقرير'); return; }
+  }catch(e){ if(e && e.code==='declined') return; }
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },4000); toast('تم تنزيل التقرير');
+}
+function buildMatrixSheet(wb){
+  var ws=wb.addWorksheet('مصفوفة الإنجاز',{views:[{rightToLeft:true,showGridLines:false,state:'frozen',xSplit:3,ySplit:5}],properties:{tabColor:{argb:X.teal}}});
+  var widths=[10,24,12,13,13,13,13,13,13,13,13,15,14];
+  widths.forEach(function(w,i){ ws.getColumn(i+1).width=w; });
+  var done=0,late=0,total=SECS.length*UNITS.length,sd=0,sdue=0;
+  SECS.forEach(function(s){ UNITS.forEach(function(u){ var st=state(u,s); if(st==='done')done++; if(st==='late')late++; if(today()>=u.start){ sdue+=STUDS[s].length; sd+=studCount(s,u.id); } }); });
+  xBanner(ws,'A1:M1','تقرير إنجاز الوحدات الدراسية حسب الشعبة','FF'+X.teal.slice(2),'FFFFFFFF',18,true,36);
+  xBanner(ws,'A2:M2','مقرر مهارات الاتصال للمسار الصحي (FCOM001) — جامعة حائل — إدارة السنة الأولى المشتركة للكليات الصحية والطبية — الفصل الثاني 1448هـ / 2027م (Spring2027-v4)',X.light,'FF0A4F52',12,true,26);
+  xBanner(ws,'A3:M3','حتى تاريخ: '+fmt(today())+'   |   إعداد: '+cur.name,X.light,'FF334155',11,false,22);
+  xBanner(ws,'A4:M4','إنجاز المدرسين: '+pct(done,total)+'%  ('+done+' من '+total+' وحدة-شعبة)     •     وحدات-شعب متأخرة: '+late+'     •     تأكيد الطلاب للوحدات التي بدأت: '+pct(sd,sdue)+'%','FFFFFFFF','FF0A4F52',12,true,28);
+  var heads=['الشعبة','المدرس','عدد الطلاب'].concat(UNITS.map(function(u){return u.id;}),['الوحدات المنجزة','نسبة الإنجاز']);
+  var hr=ws.getRow(5); hr.height=30;
+  heads.forEach(function(t,i){ var c=hr.getCell(i+1); c.value=t; xPaint(c,X.dark,'FFFFFFFF',true,11); });
+  var r=6;
+  SECS.forEach(function(s){
+    var row=ws.getRow(r); row.height=24;
+    var a=row.getCell(1); a.value=s; xPaint(a,'FFFFFFFF','FF0A4F52',true);
+    var b=row.getCell(2); b.value=tName(s); xPaint(b,'FFFFFFFF','FF1F2937',false); b.alignment={horizontal:'right',vertical:'middle',indent:1};
+    var c3=row.getCell(3); c3.value=STUDS[s].length; xPaint(c3,'FFFFFFFF','FF1F2937',false);
+    var n=0;
+    UNITS.forEach(function(u,i){
+      var st=state(u,s); if(st==='done') n++;
+      var c=row.getCell(4+i); c.value=SLBL[st]; xPaint(c,XS[st].fill,XS[st].font,st!=='up');
+    });
+    var l=row.getCell(12); l.value={formula:'COUNTIF(D'+r+':K'+r+',"'+SLBL.done+'")',result:n}; xPaint(l,'FFFFFFFF','FF1F2937',true);
+    var m=row.getCell(13); m.value={formula:'L'+r+'/'+UNITS.length,result:n/UNITS.length}; xPaint(m,'FFFFFFFF','FF0A4F52',true); m.numFmt='0%';
+    r++;
+  });
+  var last=r-1, tr=ws.getRow(r); tr.height=26;
+  ws.mergeCells('A'+r+':C'+r);
+  var tl=tr.getCell(1); tl.value='عدد الشعب المنجزة'; xPaint(tl,X.light,'FF0A4F52',true);
+  UNITS.forEach(function(u,i){
+    var col=String.fromCharCode(68+i), cnt=SECS.filter(function(s){return S.teacher[s+'|'+u.id];}).length;
+    var c=tr.getCell(4+i); c.value={formula:'COUNTIF('+col+'6:'+col+last+',"'+SLBL.done+'")',result:cnt}; xPaint(c,X.light,'FF0A4F52',true);
+  });
+  var tl2=tr.getCell(12); tl2.value={formula:'SUM(L6:L'+last+')',result:done}; xPaint(tl2,X.light,'FF0A4F52',true);
+  var tm=tr.getCell(13); tm.value={formula:'L'+r+'/('+SECS.length+'*'+UNITS.length+')',result:done/total}; xPaint(tm,X.light,'FF0A4F52',true); tm.numFmt='0%';
+  r+=2;
+  var lg=ws.getRow(r); lg.height=22;
+  var lt=lg.getCell(1); lt.value='دليل الألوان:'; lt.font={name:'Arial',size:11,bold:true}; lt.alignment={horizontal:'right',vertical:'middle'};
+  ['done','cur','late','up'].forEach(function(k,i){ var c=lg.getCell(4+i); c.value=SLBL[k]; xPaint(c,XS[k].fill,XS[k].font,true); });
+  r++;
+  ws.mergeCells('A'+r+':M'+r);
+  var nt=ws.getCell('A'+r); nt.value='«أُنجزت» تعني أن المدرس أكّد إتمام الوحدة للشعبة في النظام. «متأخرة» تعني انتهاء موعد الوحدة دون تأكيد.'; nt.font={name:'Arial',size:10,italic:true,color:{argb:'FF64748B'}}; nt.alignment={horizontal:'right',vertical:'middle',readingOrder:'rtl'};
+  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'5:5',margins:{left:0.4,right:0.4,top:0.5,bottom:0.6,header:0.3,footer:0.3}};
+  ws.headerFooter={oddFooter:'&Cصفحة &P من &N'};
+}
+function buildStudentSheet(wb){
+  var ws=wb.addWorksheet('تأكيد الطلاب',{views:[{rightToLeft:true,showGridLines:false,state:'frozen',xSplit:3,ySplit:5}],properties:{tabColor:{argb:'FFE9B44C'}}});
+  var widths=[10,24,12,12,12,12,12,12,12,12,12,16];
+  widths.forEach(function(w,i){ ws.getColumn(i+1).width=w; });
+  xBanner(ws,'A1:L1','تأكيد الطلاب لإتمام الوحدات حسب الشعبة','FF'+X.teal.slice(2),'FFFFFFFF',18,true,36);
+  xBanner(ws,'A2:L2','النسبة = عدد الطلاب المؤكدين ÷ عدد طلاب الشعبة (للوحدات التي بدأت فقط)',X.light,'FF0A4F52',12,true,26);
+  xBanner(ws,'A3:L3','حتى تاريخ: '+fmt(today())+'   |   إعداد: '+cur.name,X.light,'FF334155',11,false,22);
+  xBanner(ws,'A4:L4','الأخضر: 80% فأكثر   •   الأصفر: من 50% إلى أقل من 80%   •   الأحمر: أقل من 50%','FFFFFFFF','FF475569',11,false,24);
+  var heads=['الشعبة','المدرس','عدد الطلاب'].concat(UNITS.map(function(u){return u.id;}),['طلبوا المراجعة']);
+  var hr=ws.getRow(5); hr.height=30;
+  heads.forEach(function(t,i){ var c=hr.getCell(i+1); c.value=t; xPaint(c,X.dark,'FFFFFFFF',true,11); });
+  var r=6, sums=UNITS.map(function(){return [];});
+  SECS.forEach(function(s){
+    var row=ws.getRow(r); row.height=24;
+    var a=row.getCell(1); a.value=s; xPaint(a,'FFFFFFFF','FF0A4F52',true);
+    var b=row.getCell(2); b.value=tName(s); xPaint(b,'FFFFFFFF','FF1F2937',false); b.alignment={horizontal:'right',vertical:'middle',indent:1};
+    var c3=row.getCell(3); c3.value=STUDS[s].length; xPaint(c3,'FFFFFFFF','FF1F2937',false);
+    var rv=0;
+    UNITS.forEach(function(u,i){
+      var c=row.getCell(4+i);
+      if(today()>=u.start){
+        var v=studCount(s,u.id)/STUDS[s].length; rv+=reviewCount(s,u.id); sums[i].push(v);
+        c.value=v; c.numFmt='0%';
+        var k=v>=0.8?'done':(v>=0.5?'cur':'late'); xPaint(c,XS[k].fill,XS[k].font,true); c.numFmt='0%';
+      } else { c.value='—'; xPaint(c,XS.up.fill,XS.up.font,false); }
+    });
+    var l=row.getCell(12); l.value=rv; xPaint(l,'FFFFFFFF','FF1F2937',false);
+    r++;
+  });
+  var last=r-1, tr=ws.getRow(r); tr.height=26;
+  ws.mergeCells('A'+r+':C'+r);
+  var tl=tr.getCell(1); tl.value='المتوسط العام'; xPaint(tl,X.light,'FF0A4F52',true);
+  UNITS.forEach(function(u,i){
+    var col=String.fromCharCode(68+i), c=tr.getCell(4+i);
+    if(sums[i].length){ var avg=sums[i].reduce(function(a,b){return a+b;},0)/sums[i].length; c.value={formula:'AVERAGE('+col+'6:'+col+last+')',result:avg}; c.numFmt='0%'; }
+    else c.value='—';
+    xPaint(c,X.light,'FF0A4F52',true); if(sums[i].length) c.numFmt='0%';
+  });
+  var tl2=tr.getCell(12); xPaint(tl2,X.light,'FF0A4F52',true);
+  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,printTitlesRow:'5:5'};
+}
+async function exportXlsx(){
+  toast('جارٍ إعداد التقرير…');
+  try{ if(!window.ExcelJS) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js'); }
+  catch(e){ toast('تعذر تحميل مكتبة Excel، تحقق من الاتصال بالإنترنت'); return; }
+  try{
+    var wb=new ExcelJS.Workbook(); wb.creator='نظام متابعة FCOM001'; wb.created=new Date();
+    buildMatrixSheet(wb); buildStudentSheet(wb);
+    trWorkbook(wb); var buf=await wb.xlsx.writeBuffer();
+    var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    await saveFile((LANG==='en'?'FCOM001 Unit Completion Report ':'تقرير إنجاز الوحدات FCOM001 ')+today()+'.xlsx', blob);
+  }catch(e){ toast('تعذر إنشاء ملف Excel'); }
+}
+
+/* ===================== مدير السنة الأولى ===================== */
+var DIRECTOR={user:'director',pass:'FCOM#DIR',name:'مدير السنة الأولى'};
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000); }
+function dirData(){
+  var D={units:[],teachers:[],done:0,late:0,total:SECS.length*UNITS.length,sd:0,sdue:0,due:0};
+  UNITS.forEach(function(u){
+    var o={u:u,done:0,late:0,cur:0,up:0,sd:0,tot:0,started:today()>=u.start,lateSecs:[]};
+    SECS.forEach(function(s){ var st=state(u,s); o[st]++; if(st==='late') o.lateSecs.push(s); if(o.started){ o.sd+=studCount(s,u.id); o.tot+=STUDS[s].length; } });
+    o.days=o.late?daysBetween(u.end,today()):0;
+    o.cls=o.done===SECS.length?'done':(o.late?'late':(o.started?'cur':'up'));
+    o.label=o.done===SECS.length?'مكتملة':(o.late?'متأخرة':(o.started?'جارية':'قادمة'));
+    D.done+=o.done; D.late+=o.late; D.sd+=o.sd; D.sdue+=o.tot; D.due+=o.done+o.late+o.cur; D.units.push(o);
+  });
+  Object.keys(TEACHERS).forEach(function(tid){
+    var T=TEACHERS[tid], t={id:tid,name:T.name,secs:T.secs,done:0,late:0,due:0,sd:0,sdue:0};
+    T.secs.forEach(function(s){ UNITS.forEach(function(u){ var st=state(u,s); if(st!=='up') t.due++; if(st==='done') t.done++; if(st==='late') t.late++; if(today()>=u.start){ t.sd+=studCount(s,u.id); t.sdue+=STUDS[s].length; } }); });
+    t.cls=t.late?'late':'done'; t.label=t.late?'يحتاج متابعة':'منتظم';
+    D.teachers.push(t);
+  });
+  D.status=D.late>0?{t:'متأخر — يحتاج متابعة',c:'late'}:(D.done===D.total?{t:'مكتمل',c:'done'}:{t:'منتظم',c:'done'});
+  D.units.forEach(function(o){ o.groups=[]; Object.keys(TEACHERS).forEach(function(tid){ var l=o.lateSecs.filter(function(s){ return SEC_TEACHER[s]===tid; }); if(l.length) o.groups.push({name:TEACHERS[tid].name,secs:l}); }); });
+  return D;
+}
+function dirRecs(D){
+  var r=[];
+  D.units.forEach(function(o){ if(o.late) r.push('التواصل مع '+o.groups.map(function(g){return g.name;}).join(' و')+' بشأن '+o.u.id+': متأخرة في '+o.late+' شعبة منذ '+o.days+' يوماً.'); });
+  D.units.forEach(function(o){ if(o.started && o.tot && o.sd/o.tot<0.5 && o.cls!=='up') r.push('نسبة تأكيد الطلاب في '+o.u.id+' منخفضة ('+pct(o.sd,o.tot)+'%): يُنصح بتذكير الطلاب عبر المدرسين.'); });
+  if(!r.length) r.push('لا توجد إجراءات مطلوبة الآن. سير العمل منتظم.');
+  return r;
+}
+function dirAlerts(D){
+  var ack=S.dirAck||{}, g=[], rd=[];
+  D.units.forEach(function(o){
+    if(o.done===SECS.length) g.push({key:'g|'+o.u.id,text:'اكتملت '+o.u.id+' في جميع الشعب ('+SECS.length+' شعبة).'});
+    else D.teachers.forEach(function(t){ var n=t.secs.filter(function(s){ return state(o.u,s)==='done'; }).length; if(n===t.secs.length) g.push({key:'gt|'+t.id+'|'+o.u.id,text:'أنجز المدرس '+t.name+' جميع شعبه ('+n+') في '+o.u.id+'.'}); });
+    if(o.late) rd.push({key:'r|'+o.u.id+'|'+o.late,text:'تأخر إنجاز '+o.u.id+' في '+o.late+' من '+SECS.length+' شعبة منذ '+o.days+' يوماً — '+o.groups.map(function(x){ return x.name+': '+x.secs.join('، '); }).join(' | ')});
+  });
+  return {green:g.filter(function(a){ return !ack[a.key]; }), red:rd.map(function(a){ a.acked=!!ack[a.key]; return a; })};
+}
+function dirAckKey(key){ S=load(); S.dirAck=S.dirAck||{}; S.dirAck[key]=1; save(); render(); }
+function dirAckAll(){ S=load(); S.dirAck=S.dirAck||{}; var A=dirAlerts(dirData()); A.green.concat(A.red).forEach(function(a){ S.dirAck[a.key]=1; }); save(); render(); }
+function dirAlertsHTML(D){
+  var A=dirAlerts(D), h='';
+  A.red.forEach(function(a){ h+='<div class="alert '+(a.acked?'static-red':'blink-red')+'"><span>⚠️ '+esc(a.text)+'</span>'+(a.acked?'':'<button class="btn sec" onclick="dirAckKey(\''+a.key+'\')">تم الاطلاع</button>')+'</div>'; });
+  A.green.slice(0,3).forEach(function(a){ h+='<div class="alert blink-green"><span>✅ '+esc(a.text)+'</span><button class="btn sec" onclick="dirAckKey(\''+a.key+'\')">تم الاطلاع</button></div>'; });
+  if(A.green.length>3) h+='<div class="muted" style="margin-bottom:8px">+ '+(A.green.length-3)+' إنجازات أخرى غير مقروءة. <button class="chip" onclick="dirAckAll()">تعليم الكل كمقروء</button></div>';
+  return h;
+}
+function dirOverview(D){
+  var cur=D.units.filter(function(o){ return o.started && today()<=o.u.end; }).map(function(o){ return o.u.id; }).join('، ')||'—';
+  var h='<div class="alert '+(D.status.c==='late'?'static-red':'static-green')+'" style="font-size:17px"><span>قسم مهارات تطوير الذات — FCOM001: <b>'+D.status.t+'</b><br><small style="font-weight:400">'+D.done+' من '+D.total+' وحدة-شعبة منجزة، و'+D.late+' متأخرة</small></span></div>';
+  h+='<div class="grid kpis" style="margin-bottom:14px">'
+   +'<div class="kpi"><b>'+pct(D.done,D.due)+'%</b><span>إنجاز المدرسين من المستحق ('+D.done+' من '+D.due+')</span></div>'
+   +'<div class="kpi"><b>'+pct(D.sd,D.sdue)+'%</b><span>تأكيد الطلاب للوحدات التي بدأت</span></div>'
+   +'<div class="kpi"><b style="color:'+(D.late?'var(--red)':'var(--green)')+'">'+D.late+'</b><span>وحدات-شعب متأخرة</span></div>'
+   +'<div class="kpi"><b>'+D.units.filter(function(o){return o.cls==='done';}).length+' / '+UNITS.length+'</b><span>وحدات مكتملة في كل الشعب</span></div>'
+   +'<div class="kpi"><b>'+cur+'</b><span>الوحدة الجارية</span></div></div>';
+  h+='<div class="card"><h3>حالة الوحدات الثماني</h3><div class="chips">'+D.units.map(function(o){ return '<span class="cell c-'+o.cls+'" style="padding:6px 12px;font-size:13px">'+o.u.id+' • '+o.label+(o.cls==='up'?'':' ('+o.done+'/'+SECS.length+')')+'</span>'; }).join('')+'</div></div>';
+  h+='<div class="card"><h3>توصيات المتابعة</h3><ul style="margin:0;padding:0 20px 0 0;line-height:2">'+dirRecs(D).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul></div>';
+  return h;
+}
+function dirUnits(D){
+  return D.units.map(function(o){
+    return '<div class="unit"><div class="top"><div><b>'+o.u.id+'</b> — '+o.u.title+'<div class="muted">'+o.u.weeks+' • '+o.u.label+' • الموعد النهائي '+fmt(o.u.end)+'</div></div><span class="badge b-'+o.cls+'">'+o.label+'</span></div>'
+     +'<div class="muted">تأكيد المدرسين: '+o.done+' / '+SECS.length+(o.late?' • متأخرة في '+o.late+' شعبة منذ '+o.days+' يوماً':'')+'</div><div class="bar" style="margin:6px 0"><i style="width:'+pct(o.done,SECS.length)+'%"></i></div>'
+     +'<div class="muted">تأكيد الطلاب: '+(o.started?o.sd+' / '+o.tot+' ('+pct(o.sd,o.tot)+'%)':'لم تبدأ')+'</div></div>';
+  }).join('');
+}
+function dirTeachers(D){
+  return D.teachers.map(function(t){
+    var h='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h3 style="margin:0">'+t.name+'</h3><span class="badge b-'+t.cls+'">'+t.label+'</span></div>'
+     +'<div class="muted" style="margin-bottom:8px">'+t.secs.length+' شعب • إنجاز من المستحق: '+pct(t.done,t.due)+'% ('+t.done+' من '+t.due+') • متأخرة: '+t.late+' • تأكيد الطلاب: '+pct(t.sd,t.sdue)+'%</div>'
+     +'<div class="bar" style="margin-bottom:10px"><i style="width:'+pct(t.done,t.due)+'%"></i></div>'
+     +'<div class="scroll"><table><tr><th>الشعبة</th>'+UNITS.map(function(u){return '<th>'+u.id+'</th>';}).join('')+'</tr>';
+    t.secs.forEach(function(s){ h+='<tr><td><b>'+s+'</b></td>'+UNITS.map(function(u){ var st=state(u,s); return '<td><span class="cell c-'+st+'">'+SLBL[st]+'</span></td>'; }).join('')+'</tr>'; });
+    return h+'</table></div></div>';
+  }).join('');
+}
+function dirLate(D){
+  var l=D.units.filter(function(o){ return o.late; });
+  if(!l.length) return '<div class="alert static-green">✅ لا توجد وحدات متأخرة حالياً.</div>';
+  return l.map(function(o){ return '<div class="card"><h3>'+o.u.id+' — متأخرة منذ '+o.days+' يوماً</h3><div class="muted" style="margin-bottom:8px">الموعد النهائي '+fmt(o.u.end)+' • '+o.late+' من '+SECS.length+' شعبة</div>'
+    +o.groups.map(function(g){ return '<div class="unit"><b>'+g.name+'</b><div class="chips" style="margin-top:6px">'+g.secs.map(function(s){ return '<span class="cell c-late" style="padding:3px 12px">'+s+'</span>'; }).join('')+'</div></div>'; }).join('')+'</div>'; }).join('');
+}
+function renderDirector(){
+  var D=dirData(), body='';
+  if(ui.tab==='overview') body=dirOverview(D);
+  if(ui.tab==='units') body=dirUnits(D);
+  if(ui.tab==='teachers') body=dirTeachers(D);
+  if(ui.tab==='late') body=dirLate(D);
+  if(ui.tab==='timeline') body=timelineHTML();
+  var lateN=D.units.filter(function(o){return o.late;}).length;
+  return '<div class="wrap">'+header('مدير السنة الأولى — متابعة الأقسام')+dirAlertsHTML(D)
+   +tabs([['overview','نظرة تنفيذية'],['units','حالة الوحدات'],['teachers','أداء المدرسين'],['late','المتأخرات'+(lateN?' ('+lateN+')':'')],['timeline','الجدول الزمني']])+body+'</div>';
+}
+function pctOrDash(a,b){ return b?a/b:'—'; }
+function buildDirSummary(wb,D){
+  var ws=wb.addWorksheet('الملخص التنفيذي',{views:[{rightToLeft:true,showGridLines:false}],properties:{tabColor:{argb:X.teal}}});
+  [46,18,44].forEach(function(w,i){ ws.getColumn(i+1).width=w; });
+  xBanner(ws,'A1:C1','التقرير التنفيذي لمدير السنة الأولى','FF0F6B6E','FFFFFFFF',18,true,36);
+  xBanner(ws,'A2:C2','مقرر مهارات الاتصال للمسار الصحي (FCOM001) — قسم مهارات تطوير الذات — جامعة حائل — الفصل الثاني 1448هـ / 2027م',X.light,'FF0A4F52',12,true,26);
+  xBanner(ws,'A3:C3','حتى تاريخ: '+fmt(today())+'   |   إعداد: '+cur.name,X.light,'FF334155',11,false,22);
+  var late=D.status.c==='late';
+  xBanner(ws,'A4:C4','الحالة العامة: '+D.status.t,late?'FFFFC7CE':'FFC6EFCE',late?'FF9C0006':'FF006100',14,true,32);
+  var hr=ws.getRow(6); hr.height=28;
+  ['المؤشر','القيمة','ملاحظة'].forEach(function(t,i){ var c=hr.getCell(i+1); c.value=t; xPaint(c,X.dark,'FFFFFFFF',true,11); });
+  var done=D.units.filter(function(o){return o.cls==='done';}).length;
+  var rows=[
+   ['نسبة إنجاز المدرسين (من المستحق)',pctOrDash(D.done,D.due),D.done+' من '+D.due+' وحدة-شعبة','0%'],
+   ['نسبة تأكيد الطلاب (للوحدات التي بدأت)',pctOrDash(D.sd,D.sdue),D.sd+' من '+D.sdue+' تأكيد','0%'],
+   ['وحدات-شعب متأخرة',D.late,'تجاوزت موعدها دون تأكيد المدرس',null],
+   ['وحدات مكتملة في كل الشعب',done,'من '+UNITS.length+' وحدات',null],
+   ['إجمالي الشعب / الطلاب',SECS.length,SECS.reduce(function(a,s){return a+STUDS[s].length;},0)+' طالباً',null]];
+  rows.forEach(function(x,i){
+    var r=ws.getRow(7+i); r.height=26;
+    var a=r.getCell(1); a.value=x[0]; xPaint(a,'FFFFFFFF','FF1F2937',true); a.alignment={horizontal:'right',vertical:'middle',indent:1};
+    var b=r.getCell(2); b.value=x[1]; xPaint(b,'FFFFFFFF','FF0A4F52',true); if(x[3]) b.numFmt=x[3];
+    var c=r.getCell(3); c.value=x[2]; xPaint(c,'FFFFFFFF','FF475569',false); c.alignment={horizontal:'right',vertical:'middle',indent:1};
+  });
+  var rr=13; xBanner(ws,'A'+rr+':C'+rr,'توصيات المتابعة','FF'+X.teal.slice(2),'FFFFFFFF',13,true,28);
+  dirRecs(D).forEach(function(t,i){ var n=rr+1+i; ws.mergeCells('A'+n+':C'+n); var c=ws.getCell('A'+n); c.value=(i+1)+'. '+t; c.font={name:'Arial',size:11,color:{argb:'FF1F2937'}}; c.alignment={horizontal:'right',vertical:'middle',wrapText:true,readingOrder:'rtl',indent:1}; c.border=xBorder(); ws.getRow(n).height=34; });
+  ws.pageSetup={orientation:'portrait',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+}
+function buildDirUnits(wb,D){
+  var ws=wb.addWorksheet('حالة الوحدات',{views:[{rightToLeft:true,showGridLines:false,state:'frozen',ySplit:3}],properties:{tabColor:{argb:'FFE9B44C'}}});
+  [10,44,18,11,11,11,11,14,14,13].forEach(function(w,i){ ws.getColumn(i+1).width=w; });
+  xBanner(ws,'A1:J1','حالة الوحدات الدراسية في جميع الشعب','FF'+X.teal.slice(2),'FFFFFFFF',16,true,34);
+  xBanner(ws,'A2:J2','حتى تاريخ: '+fmt(today()),X.light,'FF334155',11,false,22);
+  var hr=ws.getRow(3); hr.height=30;
+  ['الوحدة','المحتوى','الموعد النهائي','منجزة','جارية','متأخرة','قادمة','نسبة الإنجاز','تأكيد الطلاب','الحالة'].forEach(function(t,i){ var c=hr.getCell(i+1); c.value=t; xPaint(c,X.dark,'FFFFFFFF',true,11); });
+  D.units.forEach(function(o,i){
+    var n=4+i, r=ws.getRow(n); r.height=38;
+    var vals=[o.u.id,o.u.title.replace(/\s*\(.*?\)/g,''),fmt(o.u.end),o.done,o.cur,o.late,o.up];
+    vals.forEach(function(v,k){ var c=r.getCell(k+1); c.value=v; xPaint(c,'FFFFFFFF','FF1F2937',k===0); if(k===1){ c.alignment={horizontal:'right',vertical:'middle',wrapText:true,readingOrder:'rtl',indent:1}; } });
+    var p=r.getCell(8); p.value={formula:'D'+n+'/'+SECS.length,result:o.done/SECS.length}; xPaint(p,'FFFFFFFF','FF0A4F52',true); p.numFmt='0%';
+    var s=r.getCell(9); s.value=o.started&&o.tot?o.sd/o.tot:'—'; xPaint(s,'FFFFFFFF','FF1F2937',false); if(o.started&&o.tot) s.numFmt='0%';
+    var st=r.getCell(10); st.value=o.label; xPaint(st,XS[o.cls].fill,XS[o.cls].font,true);
+  });
+  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+}
+function buildDirTeachers(wb,D){
+  var ws=wb.addWorksheet('أداء المدرسين',{views:[{rightToLeft:true,showGridLines:false,state:'frozen',ySplit:3}],properties:{tabColor:{argb:'FF16A34A'}}});
+  [26,12,12,11,11,15,15,16].forEach(function(w,i){ ws.getColumn(i+1).width=w; });
+  xBanner(ws,'A1:H1','أداء المدرسين في إنجاز الوحدات','FF'+X.teal.slice(2),'FFFFFFFF',16,true,34);
+  xBanner(ws,'A2:H2','حتى تاريخ: '+fmt(today()),X.light,'FF334155',11,false,22);
+  var hr=ws.getRow(3); hr.height=30;
+  ['المدرس','عدد الشعب','المستحق','منجز','متأخر','نسبة الإنجاز','تأكيد الطلاب','الحالة'].forEach(function(t,i){ var c=hr.getCell(i+1); c.value=t; xPaint(c,X.dark,'FFFFFFFF',true,11); });
+  D.teachers.forEach(function(t,i){
+    var n=4+i, r=ws.getRow(n); r.height=26;
+    var a=r.getCell(1); a.value=t.name; xPaint(a,'FFFFFFFF','FF1F2937',true); a.alignment={horizontal:'right',vertical:'middle',indent:1};
+    [t.secs.length,t.due,t.done,t.late].forEach(function(v,k){ var c=r.getCell(k+2); c.value=v; xPaint(c,k===3&&v?'FFFFC7CE':'FFFFFFFF',k===3&&v?'FF9C0006':'FF1F2937',false); });
+    var p=r.getCell(6); p.value=t.due?{formula:'D'+n+'/C'+n,result:t.done/t.due}:'—'; xPaint(p,'FFFFFFFF','FF0A4F52',true); if(t.due) p.numFmt='0%';
+    var s=r.getCell(7); s.value=t.sdue?t.sd/t.sdue:'—'; xPaint(s,'FFFFFFFF','FF1F2937',false); if(t.sdue) s.numFmt='0%';
+    var st=r.getCell(8); st.value=t.label; xPaint(st,XS[t.cls].fill,XS[t.cls].font,true);
+  });
+  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+}
+async function exportDirectorXlsx(){
+  toast('جارٍ إعداد التقرير…');
+  try{ if(!window.ExcelJS) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js'); }
+  catch(e){ toast('تعذر تحميل مكتبة Excel، تحقق من الاتصال بالإنترنت'); return; }
+  try{
+    var D=dirData(), wb=new ExcelJS.Workbook(); wb.creator='نظام متابعة FCOM001'; wb.created=new Date();
+    buildDirSummary(wb,D); buildDirUnits(wb,D); buildDirTeachers(wb,D); buildMatrixSheet(wb); buildStudentSheet(wb);
+    trWorkbook(wb); var buf=await wb.xlsx.writeBuffer();
+    var blob=new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    await saveFile((LANG==='en'?'FCOM001 First Year Director Report ':'تقرير مدير السنة الأولى FCOM001 ')+today()+'.xlsx', blob);
+  }catch(e){ toast('تعذر إنشاء ملف Excel'); }
+}
+
+/* ===================== محاكاة النظام (وضع العرض) ===================== */
+var DEMO=false, DEMO_KEY0=KEY, demo={ev:[],i:0,date:START,timer:null,speed:3,playing:false,last:''};
+function rngSeed(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function addDays(d,n){ var x=new Date(d+'T00:00:00'); x.setDate(x.getDate()+n); return iso(x); }
+function demoBuild(){
+  var R=rngSeed(20270117), ev=[];
+  var lateUnit={'M01|U-01':9,'M05|U-01':8,'M07|U-01':11,'M02|U-03':4,'M06|U-03':5,'M11|U-05':6,'M13|U-05':3,'M04|U-04':3,'M10|U-06':4};
+  var reasons=['ظروف الإجازة الرسمية','تأخر في تغطية المحتوى','غياب طلاب في الأسبوع الأخير'];
+  UNITS.forEach(function(u){
+    SECS.forEach(function(sec){
+      var key=sec+'|'+u.id, off=lateUnit[key]; if(off===undefined) off=Math.floor(R()*3)-2;
+      var td=addDays(u.end,off); if(td>END) td=END; if(td<u.start) td=u.start;
+      if(off>2){ var cd=addDays(u.end,1); if(cd<=END) ev.push({d:cd,k:'c',sec:sec,uid:u.id,r:reasons[Math.floor(R()*3)]}); }
+      ev.push({d:td,k:'t',sec:sec,uid:u.id});
+      var p=0.72+R()*0.2;
+      STUDS[sec].forEach(function(id){ if(R()<p){ var sd=addDays(td,1+Math.floor(R()*7)); if(sd>END) sd=END; ev.push({d:sd,k:'s',id:id,uid:u.id,rv:R()<0.12?'نعم':'لا'}); } });
+    });
+  });
+  ev.sort(function(a,b){ return a.d<b.d?-1:(a.d>b.d?1:0); });
+  return ev;
+}
+function demoApply(e){
+  var ts=e.d+'T09:00:00';
+  if(e.k==='t'){ var tid=SEC_TEACHER[e.sec]; S.teacher[e.sec+'|'+e.uid]={ts:ts,by:tid}; S.notifs.unshift({id:Math.random(),type:'green',text:'أكّد المدرس '+TEACHERS[tid].name+' إتمام '+e.uid+' للشعبة '+e.sec+'.',ref:null,ts:ts,read:false}); demo.last='✅ '+TEACHERS[tid].name+' أكّد '+e.uid+' — '+e.sec; }
+  else if(e.k==='c'){ var t2=SEC_TEACHER[e.sec]; S.comp[e.sec+'|'+e.uid]={ts:ts,reason:e.r,by:t2}; S.notifs.unshift({id:Math.random(),type:'red',text:'طلب المدرس '+TEACHERS[t2].name+' خطة تعويض للوحدة '+e.uid+' في الشعبة '+e.sec+' — السبب: '+e.r+'.',ref:null,ts:ts,read:false}); demo.last='⚠️ طلب خطة تعويض '+e.uid+' — '+e.sec; }
+  else S.student[e.id+'|'+e.uid]={ts:ts,review:e.rv};
+}
+function demoGoto(date){
+  if(date<demo.date){ S={teacher:{},student:{},comp:{},notifs:[],msgs:[],dirAck:{},sim:null}; demo.i=0; demo.last=''; }
+  while(demo.i<demo.ev.length && demo.ev[demo.i].d<=date){ demoApply(demo.ev[demo.i]); demo.i++; }
+  demo.date=date; S.sim=date; save(); demoRender();
+}
+function demoStats(){
+  var t=0,s=0; Object.keys(S.teacher).forEach(function(){t++;}); Object.keys(S.student).forEach(function(){s++;});
+  var due=0; UNITS.forEach(function(u){ if(today()>=u.start) due+=SECS.length; });
+  return {t:t,s:s};
+}
+function demoRender(){
+  render();
+  var b=document.getElementById('demobar'); if(!b) return;
+  var wk=Math.min(15,Math.floor((new Date(demo.date)-new Date(START))/604800000)+1), st=demoStats();
+  var cu=UNITS.filter(function(u){ return demo.date>=u.start && demo.date<=u.end; }).map(function(u){return u.id;}).join('، ')||'—';
+  document.getElementById('dm-info').innerHTML='<b>'+fmt(demo.date)+'</b> • الأسبوع '+wk+' • الوحدة الجارية: '+cu+'<br><span style="opacity:.85">مدرسون: '+st.t+'/112 • تأكيدات طلاب: '+st.s+' • '+(demo.last||'ابدأ التشغيل')+'</span>';
+  var r=document.getElementById('dm-rng'); r.value=Math.round((new Date(demo.date)-new Date(START))/86400000);
+  document.getElementById('dm-play').textContent=demo.playing?'⏸ إيقاف مؤقت':'▶ تشغيل';
+  Array.prototype.forEach.call(document.querySelectorAll('#demobar [data-v]'),function(x){ x.classList.toggle('on', x.getAttribute('data-v')===demo.view); });
+  Array.prototype.forEach.call(document.querySelectorAll('#demobar [data-sp]'),function(x){ x.classList.toggle('on', Number(x.getAttribute('data-sp'))===demo.speed); });
+}
+function demoView(v){
+  demo.view=v; var tids=Object.keys(TEACHERS);
+  if(v==='head') cur={role:'head',user:'head',name:HEAD.name};
+  if(v==='director') cur={role:'director',user:'director',name:DIRECTOR.name};
+  if(v==='t0') cur={role:'teacher',user:tids[0],name:TEACHERS[tids[0]].name};
+  if(v==='t1') cur={role:'teacher',user:tids[1],name:TEACHERS[tids[1]].name};
+  if(v==='st'){ var id=STUDS[SECS[0]][0]; cur={role:'student',user:id,sec:SECS[0],name:'الطالب '+id}; }
+  ui.tab=(v==='st')?'units':((v==='t0'||v==='t1')?'secs':'overview'); ui.sec=null; demoRender();
+}
+function demoTick(){
+  var d=addDays(demo.date,demo.speed); if(d>=END){ d=END; demoPause(); }
+  demoGoto(d);
+}
+function demoPause(){ clearInterval(demo.timer); demo.timer=null; demo.playing=false; }
+function demoToggle(){
+  if(demo.playing){ demoPause(); demoRender(); return; }
+  if(demo.date>=END) demoGoto(START);
+  demo.playing=true; demo.timer=setInterval(demoTick,650); demoRender();
+}
+function demoSpeed(n){ demo.speed=n; if(demo.playing){ clearInterval(demo.timer); demo.timer=setInterval(demoTick,650); } demoRender(); }
+function demoSeek(v){ demoGoto(addDays(START,Number(v))); }
+function demoStart(){
+  KEY='fcom001_demo_sim'; DEMO=true; MEM=null;
+  S={teacher:{},student:{},comp:{},notifs:[],msgs:[],dirAck:{},sim:START}; demo.ev=demoBuild(); demo.i=0; demo.date=START; demo.last='';
+  document.body.classList.add('demo'); demo.view='head'; cur={role:'head',user:'head',name:HEAD.name}; ui.tab='overview';
+  var b=document.createElement('div'); b.id='demobar';
+  b.innerHTML='<div class="dm-top"><b>🎬 وضع المحاكاة — بيانات تجريبية لا تؤثر على بياناتك</b><button class="dm-x" onclick="demoExit()">إنهاء المحاكاة ✕</button></div>'
+   +'<div id="dm-info" class="dm-info"></div>'
+   +'<input id="dm-rng" type="range" min="0" max="'+Math.round((new Date(END)-new Date(START))/86400000)+'" value="0" oninput="demoSeek(this.value)" style="width:100%">'
+   +'<div class="dm-row"><button id="dm-play" class="dm-b" onclick="demoToggle()">▶ تشغيل</button>'
+   +'<button class="dm-b" data-sp="1" onclick="demoSpeed(1)">بطيء</button><button class="dm-b" data-sp="3" onclick="demoSpeed(3)">متوسط</button><button class="dm-b" data-sp="7" onclick="demoSpeed(7)">سريع</button></div>'
+   +'<div class="dm-row"><span class="dm-l">شاهد كـ:</span><button class="dm-b" data-v="head" onclick="demoView(\'head\')">رئيس القسم</button><button class="dm-b" data-v="director" onclick="demoView(\'director\')">مدير السنة</button><button class="dm-b" data-v="t0" onclick="demoView(\'t0\')">مدرس 1</button><button class="dm-b" data-v="t1" onclick="demoView(\'t1\')">مدرس 2</button><button class="dm-b" data-v="st" onclick="demoView(\'st\')">طالب</button></div>';
+  document.body.appendChild(b); save(); demoRender(); window.scrollTo(0,0);
+}
+function demoExit(){
+  demoPause(); DEMO=false; var b=document.getElementById('demobar'); if(b) b.remove(); document.body.classList.remove('demo');
+  try{ localStorage.removeItem('fcom_demo_sim_dummy'); localStorage.removeItem('fcom001_demo_sim'); }catch(e){}
+  KEY=DEMO_KEY0; MEM=null; S=load(); cur=null; ui.err=''; render();
+}
+
+/* ===================== جولة موجّهة بمؤشر ===================== */
+var TOUR=false, tour={paused:false,stopped:false,skip:false,run:0};
+function tsleep(ms){ return new Promise(function(res){ var t0=Date.now(); (function w(){ if(tour.stopped||tour.skip) return res(); if(tour.paused){ t0+=100; setTimeout(w,100); return; } if(Date.now()-t0>=ms) return res(); setTimeout(w,60); })(); }); }
+function tFind(sel,txt){
+  var list=document.querySelectorAll(sel);
+  for(var i=0;i<list.length;i++){ var e=list[i]; if(e.disabled) continue; if(!txt || (e.textContent||'').indexOf(txt)>-1 || (LANG==='en' && (e.textContent||'').indexOf(T(txt))>-1)) return e; }
+  return null;
+}
+function tUnit(uid,btnTxt){
+  var us=document.querySelectorAll('.unit');
+  for(var i=0;i<us.length;i++){ if(us[i].textContent.indexOf('— ')>-1 && us[i].querySelector('b') && us[i].querySelector('b').textContent===uid){ var bs=us[i].querySelectorAll('button'); for(var j=0;j<bs.length;j++){ if(!bs[j].disabled && (bs[j].textContent.indexOf(btnTxt)>-1 || (LANG==='en' && (bs[j].textContent.indexOf(T(btnTxt))>-1 || (btnTxt==='طلب خطة' && /compensation/i.test(bs[j].textContent)))))) return bs[j]; } } }
+  return null;
+}
+function tEl(id,cls){ var e=document.getElementById(id); if(!e){ e=document.createElement('div'); e.id=id; if(cls) e.className=cls; document.body.appendChild(e); } return e; }
+function tCursor(){ var c=document.getElementById('tour-cur'); if(!c){ c=document.createElement('div'); c.id='tour-cur'; c.innerHTML='<svg width="52" height="52" viewBox="0 0 24 24"><path d="M5 2l14 10-6.2 1.2L16 21l-3 1-3.2-7.6L5 18z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i>'; document.body.appendChild(c); c.style.left='50%'; c.style.top='45%'; } return c; }
+function tRing(el){ var g=tEl('tour-ring'); if(!el){ g.style.opacity='0'; return; } var r=el.getBoundingClientRect(); g.style.opacity='1'; g.style.left=(r.left-6)+'px'; g.style.top=(r.top-6)+'px'; g.style.width=(r.width+12)+'px'; g.style.height=(r.height+12)+'px'; }
+function tCap(text,el){
+  tour.n=(tour.n||0)+1; var bar=document.getElementById('tour-prog'); if(bar) bar.style.width=Math.min(100,Math.round(tour.n*100/50))+'%';
+  var b=tEl('tour-bub'); b.innerHTML='<div class="arr"></div><div class="tb">'+esc(text)+'</div>'; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  var vw=window.innerWidth, vh=window.innerHeight, arr=b.querySelector('.arr');
+  if(!el){ b.classList.add('mid'); b.style.left='50%'; b.style.top='50%'; b.style.transform=''; arr.style.display='none'; return; }
+  b.classList.remove('mid'); arr.style.display='block'; b.style.transform='';
+  if(el.closest && el.closest('#modal')){ arr.style.display='none'; b.style.left=Math.max(10,(vw-b.offsetWidth)/2)+'px'; b.style.top='62px'; return; }
+  var r=el.getBoundingClientRect(), bw=b.offsetWidth, bh=b.offsetHeight, gap=26;
+  var left=Math.max(10,Math.min(vw-bw-10,r.left+r.width/2-bw/2));
+  var below=r.bottom+gap+bh<vh-10, top=below?r.bottom+gap:Math.max(70,r.top-gap-bh);
+  if(!below && top+bh>r.top-8) top=Math.max(60,Math.min(vh-bh-10,r.bottom+gap)); // لا مساحة: ضعها حيث تتسع
+  b.style.left=left+'px'; b.style.top=top+'px';
+  var ax=Math.max(18,Math.min(bw-18,r.left+r.width/2-left)); arr.style.left=(ax-9)+'px';
+  if(top>=r.bottom){ arr.className='arr up'; } else { arr.className='arr dn'; }
+}
+async function tShow(el,text,ms){
+  if(!el||tour.stopped) return; el.scrollIntoView({block:'center',behavior:'smooth'}); await tsleep(500);
+  var r=el.getBoundingClientRect(), c=tCursor(); c.style.left=(r.left+r.width/2)+'px'; c.style.top=(r.top+Math.min(r.height/2,60))+'px'; tRing(el); tCap(text,el); await tsleep(ms||3400); tour.skip=false; tRing(null);
+}
+async function tClick(el,text,ms){
+  if(!el||tour.stopped) return false; el.scrollIntoView({block:'center',behavior:'smooth'}); await tsleep(500);
+  var r=el.getBoundingClientRect(), c=tCursor(); c.style.left=(r.left+r.width/2)+'px'; c.style.top=(r.top+r.height/2)+'px'; tRing(el); tCap(text,el); await tsleep(ms||2800);
+  if(tour.stopped){ tRing(null); return false; }
+  c.classList.add('tap'); await tsleep(320); c.classList.remove('tap'); tRing(null); tour.skip=false;
+  if(el.tagName==='INPUT'){ el.checked=true; } el.click(); await tsleep(800); tour.skip=false; return true;
+}
+async function tSay(text,ms){ tRing(null); tCap(text,null); await tsleep(ms||3600); tour.skip=false; }
+async function tLogin(role,roleLbl,chipIdx,who){
+  await tClick(tFind('.role',roleLbl),'① اختر دورك: «'+roleLbl+'»');
+  var chips=document.querySelectorAll('.quick .chips .chip'); await tClick(chips[chipIdx||0],'② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً ('+who+')');
+  await tClick(tFind('form button[type=submit]'),'③ اضغط «دخول»');
+}
+async function tLogout(){ await tClick(tFind('.tools .btn','خروج'),'نضغط «خروج» للانتقال إلى دور آخر'); }
+async function tourRun(){
+  var T0=Object.keys(TEACHERS)[0], sec='M01', sid=STUDS[sec][0];
+  tour.stopped=false; tour.paused=false;
+  try{
+    cur=null; demoGoto(START); demoGoto('2027-02-02');
+    delete S.teacher[sec+'|U-02']; delete S.student[sid+'|U-02']; S.notifs=S.notifs.filter(function(n){ return n.text.indexOf('U-02 للشعبة '+sec)<0; }); save(); render();
+    await tSay('🎬 جولة موجّهة: سترى المؤشر يضغط الأزرار فعلياً، والبيانات تجريبية ولا تمس بياناتك. التاريخ المحاكى: 2 فبراير 2027.',3800);
+    // ----- رئيس القسم
+    await tLogin('head','رئيس القسم',0,'رئيس القسم');
+    await tSay('هذه لوحة رئيس القسم.',1500);
+    await tShow(document.querySelector('.kpis'),'مؤشرات الإنجاز: نسبة المدرسين والطلاب والوحدات المتأخرة.',3400);
+    var red=tFind('.alert.blink-red');
+    if(red) await tShow(red,'⚠️ تنبيه أحمر وامض: المدرس تأخر عن إنهاء وحدة. نريد مراسلته.',3600);
+    var act=tFind('.alert.blink-red .btn.red','مراسلة');
+    if(act){ await tClick(act,'نضغط «مراسلة المدرس» لاتخاذ إجراء'); await tShow(document.getElementById('akind'),'اختر نوع الإجراء: اعتماد خطة / طلب تفاصيل / تنبيه بالتأخر.',3400); await tClick(tFind('#modal .btn.green','إرسال'),'ثم «إرسال للمدرس»'); }
+    await tLogout();
+    // ----- المدرس
+    await tLogin('teacher','المدرس',0,'ATAALAH ALQATAN');
+    var msg=tFind('.alert .btn.sec','تم الاطلاع');
+    if(msg){ await tShow(msg.closest('.alert'),'✉️ وصلت رسالة رئيس القسم إلى المدرس.',3000); await tClick(msg,'«تم الاطلاع» لإيقاف الوميض'); }
+    await tShow(tFind('.chips .chip','M01'),'اختر شعبتك من هنا.',2200);
+    var b=tUnit('U-02','تأكيد إتمام');
+    if(b){ await tClick(b,'اضغط «تأكيد إتمام الوحدة» عند الانتهاء من تدريس U-02'); await tShow(document.getElementById('mbody'),'رسالة تأكيد: يتم مرة واحدة ولا يمكن التراجع.',3200); await tClick(tFind('#modal .btn.green','تأكيد نهائي'),'نختار «تأكيد نهائي»'); }
+    await tShow(tUnit('U-01','طلب خطة')||tFind('.unit .btn.red'),'وإذا تأخرت وحدة: «طلب خطة تعويض» يصل رئيس القسم كتنبيه أحمر.',3400);
+    await tLogout();
+    // ----- الطالب
+    await tLogin('student','الطالب',0,'أول طالب في '+sec);
+    var sb=tUnit('U-02','تأكيد إتمام');
+    if(sb){ await tClick(sb,'الطالب يضغط «تأكيد إتمام الوحدة»'); var yes=document.querySelector('input[name=rv][value="نعم"]'); await tClick(yes,'يجيب: هل تحتاج مراجعة؟ نختار «نعم»'); await tClick(tFind('#modal .btn:not(.sec)','تأكيد'),'ثم «تأكيد»'); }
+    await tShow(tFind('.kpis'),'تقدّم الطالب يظهر هنا، والتأكيد مرة واحدة لكل وحدة.',3000);
+    await tLogout();
+    // ----- رئيس القسم مرة أخرى
+    await tLogin('head','رئيس القسم',0,'رئيس القسم');
+    var gr=tFind('.alert.blink-green'); if(gr) await tShow(gr,'✅ تنبيه أخضر وامض: المدرس أكّد إتمام U-02 للشعبة M01.',3600);
+    await tClick(tFind('.tab','الوحدات'),'تبويب «الوحدات»: نسبة الإنجاز لكل وحدة');
+    await tClick(tFind('.tab','الشعب والطلاب'),'تبويب «الشعب والطلاب»: أرقام تأكيد الطلاب ومن طلب المراجعة');
+    await tShow(tFind('.tools .btn','Excel'),'ومن هنا يخرج رئيس القسم تقرير Excel لمصفوفة الإنجاز.',3200);
+    await tLogout();
+    // ----- مدير السنة
+    await tLogin('director','مدير السنة الأولى',0,'مدير السنة الأولى');
+    var dr=tFind('.alert.blink-red'); if(dr) await tShow(dr,'مدير السنة الأولى يرى تنبيهات وامضة: 🔴 للتأخر و🟢 للإنجاز.',3600);
+    await tClick(tFind('.tab','أداء المدرسين'),'تبويب «أداء المدرسين»');
+    await tClick(tFind('.tab','المتأخرات'),'تبويب «المتأخرات»: من تأخر وكم يوماً');
+    await tShow(tFind('.tools .btn','Excel'),'وتقرير Excel تنفيذي بخمس أوراق.',3000);
+    tCap('✅ انتهت الجولة'); tourEnd(true);
+  }catch(e){ if(!tour.stopped) tourEnd(true); }
+}
+function tourEnd(done){
+  var b=tEl('tour-bub'); tRing(null); var c=document.getElementById('tour-cur'); if(c) c.remove();
+  b.className='mid pop'; b.style.left='50%'; b.style.top='50%';
+  b.innerHTML='<div class="tb">'+(done?'✅ انتهت الجولة. ماذا تريد الآن؟':'تم إيقاف الجولة')+'</div><div class="tbtns"><button class="dm-b big" onclick="tourStart()">↻ إعادة الجولة</button><button class="dm-b big" onclick="tourStop()">إنهاء</button></div>';
+  var p=document.getElementById('tour-bar'); if(p) p.style.display='none'; var g=document.getElementById('tour-prog'); if(g) g.style.width='100%';
+}
+function tourClean(){ ['tour-bar','tour-cur','demobar','tour-bub','tour-ring','tour-prog'].forEach(function(i){ var e=document.getElementById(i); if(e) e.remove(); }); }
+function tourStart(){
+  tour.stopped=true; setTimeout(function(){
+    tourClean();
+    TOUR=true; if(!DEMO){ KEY='fcom001_demo_sim'; DEMO=true; MEM=null; demo.ev=demoBuild(); }
+    S={teacher:{},student:{},comp:{},notifs:[],msgs:[],dirAck:{},sim:START}; demo.i=0; demo.date=START; demo.last=''; demo.view='head';
+    document.body.classList.add('demo','tour'); window.scrollTo(0,0); tour.n=0;
+    var pr=document.createElement('div'); pr.id='tour-prog'; document.body.appendChild(pr);
+    var b=document.createElement('div'); b.id='tour-bar';
+    b.innerHTML='<span class="tlive">● جولة مباشرة</span><button id="tour-pp" class="dm-b" onclick="tourPause()">⏸ إيقاف مؤقت</button><button class="dm-b" onclick="tour.skip=true">⏭ تخطي</button><button class="dm-b" style="background:#b91c1c;border-color:#b91c1c" onclick="tourStop()">✕ إنهاء</button>';
+    document.body.appendChild(b); tCursor(); tour.stopped=false; tour.paused=false; tour.skip=false; tourRun();
+  },80);
+}
+function tourPause(){ tour.paused=!tour.paused; document.getElementById('tour-pp').textContent=tour.paused?'▶ متابعة':'⏸ إيقاف مؤقت'; }
+function tourStop(){
+  tour.stopped=true; TOUR=false; DEMO=false; tourClean();
+  document.body.classList.remove('demo','tour'); try{ localStorage.removeItem('fcom001_demo_sim'); }catch(e){}
+  KEY=DEMO_KEY0; MEM=null; S=load(); cur=null; ui.err=''; render();
+}
+function tourToTimelapse(){ tourClean(); document.body.classList.remove('tour'); TOUR=false; DEMO=false; demoStart(); }
+
+/* ===================== التشغيل ===================== */
+function render(){
+  var app = document.getElementById('app');
+  if(!cur) app.innerHTML = renderLogin();
+  else if(cur.role==='head') app.innerHTML = renderHead();
+  else if(cur.role==='director') app.innerHTML = renderDirector();
+  else if(cur.role==='teacher') app.innerHTML = renderTeacher();
+  else app.innerHTML = renderStudent();
+}
+window.addEventListener('storage', function(e){
+  if(e.key===KEY){ S = load(); if(document.getElementById('modal').style.display!=='flex') render(); }
+});
+/* ===== Bilingual layer (Arabic canonical, English via dictionary) ===== */
+var LANG='ar'; try{ if(localStorage.getItem('fcom_lang')==='en') LANG='en'; }catch(e){}
+var I18N={"نظام متابعة إنجاز الوحدات الدراسية":"Course Unit Completion Tracking System","مهارات الاتصال للمسار الصحي (§) — جامعة حائل — السنة الأولى المشتركة للكليات الصحية والطبية":"Communication Skills for the Health Track (§) — University of Ha'il — Common First Year for Health and Medical Colleges","الفصل الثاني §هـ / §م (§)":"Second Semester §H / § (§)","رئيس القسم":"Head of Department","المدرس":"Teacher","الطالب":"Student","مدير السنة الأولى":"First Year Director","اسم المستخدم":"Username","الرقم السري":"Password","دخول":"Sign in","تعبئة سريعة للحسابات التجريبية:":"Quick fill for demo accounts:","تعبئة: رئيس القسم":"Fill: Head of Department","كيف أدخل؟ مساعدة":"How do I sign in? Help","🎬 تشغيل محاكاة النظام (جولة بمؤشر)":"🎬 Run system simulation (guided tour with cursor)","جولة تُريك أين يضغط كل مستخدم وماذا يختار، ببيانات تجريبية":"A tour showing where each user clicks and what they choose, using demo data","اسم المستخدم (الرقم الوظيفي)":"Username (employee ID)","تعبئة: §":"Fill: §","اسم المستخدم (الرقم الجامعي)":"Username (university ID)","تعبئة سريعة للحسابات التجريبية (أول طالب في كل شعبة):":"Quick fill for demo accounts (first student in each section):","الرقم السري للطالب:":"Student password:","+ آخر § أرقام من رقمه الجامعي.":"+ the last § digits of the university ID.","تعبئة: مدير السنة الأولى":"Fill: First Year Director","مركز المساعدة — الطالب":"Help Center — Student","إغلاق":"Close","البداية السريعة":"Quick Start","أسئلة شائعة":"FAQ","حل المشكلات":"Troubleshooting","§. سجّل الدخول":"§. Sign in","اختر أيقونة «الطالب»، واكتب رقمك الجامعي كاسم مستخدم، والرقم السري هو § متبوعاً بآخر § أرقام من رقمك الجامعي.":"Choose the \"Student\" icon, enter your university ID as the username; the password is § followed by the last § digits of your university ID.","§. اعرف وحداتك":"§. Know your units","ستجد § وحدات (§ إلى §). تحت كل وحدة موعدها وحالتها: قيد التدريس أو قادمة أو أكّد المدرس الإتمام.":"You will see § units (§ to §). Under each unit are its dates and status: in progress, upcoming, or teacher confirmed completion.","§. أكّد إتمام الوحدة":"§. Confirm unit completion","بعد أن تنهي دراسة الوحدة اضغط «تأكيد إتمام الوحدة»، ثم أجب عن سؤال: هل تحتاج إلى مراجعة؟ (لا / نعم).":"After you finish studying the unit, press \"Confirm unit completion\", then answer: do you need a review? (No / Yes).","§. تذكّر":"§. Remember","التأكيد يتم مرة واحدة فقط لكل وحدة، ويُقفل الزر بعده ولا يمكن التراجع.":"Confirmation is done only once per unit; the button locks afterwards and cannot be undone.","§. الجدول الزمني":"§. Timeline","من تبويب «الجدول الزمني» تجد أسابيع الدراسة والإجازات والاختبارات.":"The \"Timeline\" tab shows the study weeks, holidays and exams.","إن لم تجد إجابتك فتواصل مع مدرس شعبتك أو مع قسم مهارات تطوير الذات.":"If you can't find your answer, contact your section teacher or the Self-Development Skills Department.","ابحث في المساعدة…":"Search help…","لماذا زر «تأكيد إتمام الوحدة» معطّل؟":"Why is the \"Confirm unit completion\" button disabled?","يكون معطلاً في حالتين: الوحدة لم يبدأ موعدها بعد، أو أنك أكّدتها سابقاً. ينفتح الزر تلقائياً عند بداية موعد الوحدة.":"It is disabled in two cases: the unit's dates have not started yet, or you already confirmed it. The button enables automatically when the unit's period begins.","أخطأت في إجابة «هل تحتاج مراجعة؟» فهل أعدّلها؟":"I answered \"Do you need a review?\" wrongly. Can I change it?","لا يمكن التعديل من حسابك لأن التأكيد يُقفل نهائياً. أخبر مدرس شعبتك ليعرف ذلك.":"It cannot be changed from your account because the confirmation is permanently locked. Tell your section teacher so they know.","ماذا يفيد سؤال المراجعة؟":"What is the review question for?","يساعد مدرسك على معرفة الوحدات التي يحتاج فيها عدد من الطلاب إلى إعادة أو شرح إضافي.":"It helps your teacher know which units need repetition or extra explanation for several students.","ماذا تعني عبارة «المدرس أكّد الإتمام»؟":"What does \"Teacher confirmed completion\" mean?","تعني أن مدرس شعبتك أنهى تدريس الوحدة وسجّل ذلك في النظام. وهذا لا يغني عن تأكيدك أنت.":"It means your section teacher finished teaching the unit and recorded it in the system. It does not replace your own confirmation.","من يرى تأكيداتي؟":"Who sees my confirmations?","يطّلع مدرس شعبتك ورئيس القسم على حالة التأكيد، ولا يراها بقية الطلاب.":"Your section teacher and the Head of Department see the confirmation status; other students do not.","نسيت الرقم السري، ماذا أفعل؟":"I forgot my password. What do I do?","الرقم السري هو § ثم آخر § أرقام من رقمك الجامعي. مثال: رقم § رقمه السري §.":"The password is § followed by the last § digits of your university ID. Example: ID § has password §.","لا يقبل النظام رقمي الجامعي":"The system doesn't accept my university ID","تأكد أن اختيارك أيقونة «الطالب»، وأنك كتبت الرقم بلا مسافات. إن استمرت المشكلة فتواصل مع مدرس شعبتك لأن الدخول يقتصر على الطلاب المسجلين في الشعب.":"Make sure you chose the \"Student\" icon and typed the number without spaces. If the problem continues, contact your section teacher, because sign-in is limited to students registered in the sections.","هل أستطيع الدخول على شعبة غير شعبتي؟":"Can I sign in to a section other than mine?","لا. كل طالب يرى شعبته فقط.":"No. Each student sees only their own section.","الصفحة تظهر فارغة":"The page appears blank","افتح الرابط من متصفح § أو §. لا تفتح الملف من معاينة واتساب أو من تطبيق الملفات لأنها لا تشغّل الصفحات التفاعلية.":"Open the link in § or §. Do not open the file from the WhatsApp preview or the Files app, as they do not run interactive pages.","لا يظهر تأكيدي لدى رئيس القسم أو المدرس":"My confirmation does not appear to the Head of Department or teacher","في هذه النسخة التجريبية تُحفظ البيانات داخل متصفح كل جهاز. لذلك لا يرى جهاز بيانات جهاز آخر. المطلوب للتشغيل الفعلي ربط النظام بقاعدة بيانات مشتركة.":"In this trial version, data is saved inside each device's browser, so one device cannot see another's data. Real operation requires linking the system to a shared database.","اختفت تأكيداتي بعد تغيير الجهاز أو مسح بيانات المتصفح":"My confirmations disappeared after changing device or clearing browser data","لأن الحفظ محلي في المتصفح. استخدم الجهاز والمتصفح نفسيهما، ولا تمسح بيانات الموقع أثناء التجربة.":"Because saving is local to the browser. Use the same device and browser, and do not clear site data during the trial.","الأزرار لا تستجيب":"The buttons don't respond","حدّث الصفحة، وتأكد من اتصالك بالإنترنت. على الآيفون افتح الرابط في §.":"Refresh the page and check your internet connection. On iPhone, open the link in §.","كيف أضيف النظام على شاشة الجوال؟":"How do I add the system to my phone screen?","في § اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي § على أندرويد اضغط القائمة ثم «إضافة إلى الشاشة الرئيسية».":"In § tap the Share button then \"Add to Home Screen\". In § on Android tap the menu then \"Add to Home screen\".","مركز المساعدة — المدرس":"Help Center — Teacher","اختر أيقونة «المدرس»، واكتب رقمك الوظيفي كاسم مستخدم مع رقمك السري.":"Choose the \"Teacher\" icon and enter your employee ID as the username with your password.","§. اختر الشعبة":"§. Choose the section","تظهر شعبك المسندة إليك كأزرار في أعلى البطاقة. اضغط الشعبة لعرض وحداتها الثماني.":"Your assigned sections appear as buttons at the top of the card. Tap a section to view its eight units.","§. تابع الطلاب":"§. Follow the students","تحت كل وحدة تجد عدد الطلاب الذين أكدوا الإتمام ونسبتهم، وعدد من طلب المراجعة.":"Under each unit you will find the number and percentage of students who confirmed completion, and how many requested review.","عند انتهاء تدريس الوحدة اضغط «تأكيد إتمام الوحدة». يتم ذلك مرة واحدة لكل وحدة في كل شعبة، وبعده يصل إشعار أخضر لرئيس القسم.":"When you finish teaching a unit, press \"Confirm unit completion\". This is done once per unit in each section, and a green notification then reaches the Head of Department.","§. عند التأخر":"§. When you are late","إن تأخرت في وحدة فاضغط «طلب خطة تعويض» واكتب السبب. يصل لرئيس القسم إشعار، وسيظهر رده في أعلى صفحتك.":"If you are late on a unit, press \"Request compensation plan\" and write the reason. The Head of Department receives a notification, and the reply appears at the top of your page.","للاستفسار عن النظام:":"For inquiries about the system:","واتساب":"WhatsApp","متى يعمل زر «تأكيد إتمام الوحدة»؟":"When does the \"Confirm unit completion\" button work?","يعمل من بداية موعد الوحدة. قبل ذلك يكون معطلاً لأن الوحدة قادمة.":"It works from the start of the unit's period. Before that it is disabled because the unit is upcoming.","هل أستطيع التراجع بعد التأكيد؟":"Can I undo after confirming?","لا. التأكيد نهائي ويُقفل الزر. إن حدث خطأ فتواصل مع رئيس القسم.":"No. Confirmation is final and the button locks. If a mistake happens, contact the Head of Department.","متى تظهر الوحدة «متأخرة»؟":"When does a unit appear \"late\"?","عندما ينتهي موعد الوحدة دون أن تؤكد إتمامها. يظهر ذلك لك ولرئيس القسم.":"When the unit's period ends without you confirming completion. This shows to you and to the Head of Department.","متى أستخدم «طلب خطة تعويض»؟":"When do I use \"Request compensation plan\"?","عندما لم تنجز الوحدة في موعدها. يصل رئيس القسم إشعار أحمر، ويرد باعتماد الخطة أو طلب تفاصيل أو تنبيه.":"When you did not complete the unit on time. The Head of Department receives a red notification and replies by approving the plan, requesting details, or sending a warning.","هل أستطيع تأكيد الوحدة بعد طلب خطة التعويض؟":"Can I confirm the unit after requesting a compensation plan?","نعم. بقاء زر التأكيد متاحاً يسمح لك بتأكيد الإتمام بعد تنفيذ خطة التعويض.":"Yes. The confirm button stays available so you can confirm completion after carrying out the compensation plan.","أين أجد رد رئيس القسم؟":"Where do I find the Head of Department's reply?","تظهر رسالته في أعلى صفحتك. اضغط «تم الاطلاع» بعد قراءتها.":"The message appears at the top of your page. Press \"Acknowledged\" after reading it.","ماذا تعني نسبة تأكيد الطلاب؟":"What does the student confirmation percentage mean?","هي عدد الطلاب الذين أكدوا إتمام الوحدة مقسوماً على عدد طلاب الشعبة. وهي مؤشر مساعد ولا تغني عن تأكيدك.":"It is the number of students who confirmed the unit divided by the number of students in the section. It is a supporting indicator and does not replace your confirmation.","هل أرى شعباً غير شعبي؟":"Can I see sections other than mine?","لا. تظهر لك الشعب المسندة إليك فقط.":"No. Only the sections assigned to you appear.","كيف أستفسر عن النظام؟":"How do I inquire about the system?","استخدم زر واتساب الأخضر أسفل يسار الصفحة وسيفتح محادثة للاستفسار.":"Use the green WhatsApp button at the bottom left of the page; it opens a chat for inquiries.","مركز المساعدة — رئيس القسم":"Help Center — Head of Department","§. الدخول":"§. Sign in","اختر «رئيس القسم»، واستخدم زر التعبئة السريعة للحساب التجريبي.":"Choose \"Head of Department\" and use the quick-fill button for the demo account.","من يستطيع رؤية كل الشعب؟":"Who can see all sections?","رئيس القسم فقط، أما المدرس فيرى شعبه والطالب شعبته.":"Only the Head of Department; the teacher sees their sections and the student sees their own section.","§ — متابعة إنجاز الوحدات":"§ — Unit Completion Tracking","رئيس قسم مهارات تطوير الذات • رئيس القسم — كل الشعب §–§":"Head of Self-Development Skills Department • Head of Department — all sections §–§","تاريخ اليوم (للمحاكاة):":"Today's date (for simulation):","تقرير §":"§ report","خروج":"Sign out","✅ أكّد المدرس § إتمام § للشعبة §.":"✅ Teacher § confirmed completion of § for section §.","تم الاطلاع":"Acknowledged","⚠️ طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: تأخر في تغطية المحتوى.":"⚠️ Teacher § requested a compensation plan for unit § in section § — Reason: delay in covering the content.","اتخاذ إجراء ✉️":"Take action ✉️","+ § إشعارات أخرى غير مقروءة في تبويب «الإشعارات».":"+ § other unread notifications in the \"Notifications\" tab.","إنجاز المدرسين (§ من § وحدة-شعبة)":"Teacher completion (§ of § unit-sections)","تأكيد الطلاب للوحدات التي بدأت (§)":"Student confirmation for started units (§)","وحدات-شعب متأخرة":"Late unit-sections","الوحدة الجارية الآن":"Current unit","إجمالي الطلاب في § شعبة":"Total students in § sections","نظرة عامة":"Overview","الوحدات":"Units","الشعب والطلاب":"Sections and students","الإشعارات (§)":"Notifications (§)","الجدول الزمني":"Timeline","مصفوفة إنجاز الوحدات حسب الشعبة":"Unit completion matrix by section","تنزيل التقرير (§)":"Download report (§)","الخلية: حالة المدرس + عدد الطلاب المؤكدين":"Cell: teacher status + number of confirmed students","الشعبة":"Section","الطلاب":"Students","الإنجاز":"Progress","أُنجزت":"Completed","جارية":"In progress","قادمة":"Upcoming","— تهيئة المقرر + الفصل الأول: مفاهيم ومهارات الاتصال في المجال الصحي":"— Course orientation + Chapter 1: Concepts and skills of communication in the health field","الأسبوعان §–§ • §–§ • الموعد النهائي §":"Weeks §–§ • §–§ • Deadline §","تأكيد المدرسين: § / §":"Teacher confirmation: § / §","تأكيد الطلاب: § / § (§%) • طلبوا المراجعة: §":"Student confirmation: § / § (§%) • Requested review: §","— الفصل الثاني: المهارات الحوارية والتواصل الاجتماعي في المجال الصحي":"— Chapter 2: Conversational skills and social communication in the health field","الأسبوع § • § – § • الموعد النهائي §":"Week § • § – § • Deadline §","— الفصل الثالث: العمل التطوعي في المجال الصحي + الاختبار القصير الأول (§%) في الأسبوع §":"— Chapter 3: Volunteer work in the health field + First short quiz (§%) in week §","— الفصل الرابع: الذكاء التواصلي، الذكاءات المتعددة والذكاء العاطفي (إجازة يوم التأسيس §–§)":"— Chapter 4: Communicative intelligence, multiple intelligences and emotional intelligence (Founding Day holiday §–§)","الأسبوع § • §–§ • الموعد النهائي §":"Week § • §–§ • Deadline §","— الفصل الخامس: الاتصال مع الذات وبرنامج تنمية القدرات البشرية":"— Chapter 5: Communicating with oneself and the human capacity development program","— الفصل السادس: أدوات الاتصال في المجال الصحي (الصحة الرقمية والمقابلة) + العروض التقديمية (§%)":"— Chapter 6: Communication tools in the health field (digital health and interviews) + Presentations (§%)","— الفصل السابع: الاتصال في فرق العمل الصحية":"— Chapter 7: Communication in health teams","— الفصل الثامن: ضغوط العمل في الاتصال في المجال الصحي + مراجعة شاملة":"— Chapter 8: Work stress in health communication + Comprehensive review","الأسبوعان §–§ • §–§ و§–§ • الموعد النهائي §":"Weeks §–§ • §–§ and §–§ • Deadline §","الشعبة § — المدرس: § — § طالباً":"Section § — Teacher: § — § students","الرقم الجامعي":"University ID","تأكيد المدرس":"Teacher confirmation","✔ • مراجعة":"✔ • review","سجل الإشعارات":"Notification log","تعليم الكل كمقروء":"Mark all as read","إعادة ضبط البيانات":"Reset data","⚠️ طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: غياب طلاب في الأسبوع الأخير.":"⚠️ Teacher § requested a compensation plan for unit § in section § — Reason: student absences in the last week.","⚠️ طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: ظروف الإجازة الرسمية.":"⚠️ Teacher § requested a compensation plan for unit § in section § — Reason: official holiday circumstances.","الوحدات ومواعيد إنجازها":"Units and completion dates","الوحدة":"Unit","الأسابيع":"Weeks","الفترة":"Period","المحتوى":"Content","الأسبوعان §–§":"Weeks §–§","تهيئة المقرر + الفصل الأول: مفاهيم ومهارات الاتصال في المجال الصحي":"Course orientation + Chapter 1: Concepts and skills of communication in the health field","الأسبوع §":"Week §","الفصل الثاني: المهارات الحوارية والتواصل الاجتماعي في المجال الصحي":"Chapter 2: Conversational skills and social communication in the health field","الفصل الثالث: العمل التطوعي في المجال الصحي + الاختبار القصير الأول (§%) في الأسبوع §":"Chapter 3: Volunteer work in the health field + First short quiz (§%) in week §","الفصل الرابع: الذكاء التواصلي، الذكاءات المتعددة والذكاء العاطفي (إجازة يوم التأسيس §–§)":"Chapter 4: Communicative intelligence, multiple intelligences and emotional intelligence (Founding Day holiday §–§)","الفصل الخامس: الاتصال مع الذات وبرنامج تنمية القدرات البشرية":"Chapter 5: Communicating with oneself and the human capacity development program","الفصل السادس: أدوات الاتصال في المجال الصحي (الصحة الرقمية والمقابلة) + العروض التقديمية (§%)":"Chapter 6: Communication tools in the health field (digital health and interviews) + Presentations (§%)","الفصل السابع: الاتصال في فرق العمل الصحية":"Chapter 7: Communication in health teams","§–§ و§–§":"§–§ and §–§","الفصل الثامن: ضغوط العمل في الاتصال في المجال الصحي + مراجعة شاملة":"Chapter 8: Work stress in health communication + Comprehensive review","الجدول الزمني — § أسبوعاً دراسياً (§ – §م)":"Timeline — § study weeks (§ – §)","الأسبوع":"Week","من":"From","إلى":"To","المحتوى والأحداث":"Content and events","§: تهيئة المقرر + الفصل الأول":"§: Course orientation + Chapter 1","§: الفصل الأول (تابع)":"§: Chapter 1 (continued)","§: الفصل الثاني":"§: Chapter 2","§: الفصل الثالث":"§: Chapter 3","§: الفصل الثالث + الاختبار القصير الأول (§% — الفصلان §–§)":"§: Chapter 3 + First short quiz (§% — Chapters §–§)","§: الفصل الرابع — إجازة يوم التأسيس (الأحد § والإثنين §)":"§: Chapter 4 — Founding Day holiday (Sunday § and Monday §)","إجازة عيد الفطر المبارك (أسبوعان) — تُستأنف الدراسة الأحد §":"Eid al-Fitr holiday (two weeks) — classes resume Sunday §","§: الفصل الخامس":"§: Chapter 5","§: الفصل الخامس (تابع)":"§: Chapter 5 (continued)","اختبارات منتصف الفصل التحريرية (§% — الفصول §–§) — تُعلّق المحاضرات":"Written midterm exams (§% — Chapters §–§) — lectures suspended","§: الفصل السادس + العروض التقديمية (§%)":"§: Chapter 6 + Presentations (§%)","§: الفصل السادس + العروض التقديمية — إجازة إضافية الأحد §":"§: Chapter 6 + Presentations — extra holiday Sunday §","§: الفصل السابع + العروض التقديمية":"§: Chapter 7 + Presentations","§: الفصل السابع (تابع)":"§: Chapter 7 (continued)","§: الفصل الثامن":"§: Chapter 8","إجازة عيد الأضحى المبارك — تُستأنف الدراسة الأحد §":"Eid al-Adha holiday — classes resume Sunday §","§: الفصل الثامن + مراجعة شاملة":"§: Chapter 8 + Comprehensive review","نهاية المحاضرات، يليها الاختبار النهائي (§% — الفصول §–§) والحضور (§% عبر النظام)":"End of lectures, followed by the final exam (§% — Chapters §–§) and attendance (§% via the system)","توزيع الدرجات":"Grade distribution","اختبار قصير §%":"Short quiz §%","منتصف الفصل §%":"Midterm §%","عروض تقديمية §%":"Presentations §%","الحضور §%":"Attendance §%","النهائي §%":"Final §%","مدير السنة الأولى • مدير السنة الأولى — متابعة الأقسام":"First Year Director • First Year Director — Departments follow-up","تاريخ اليوم: §":"Today's date: §","✅ اكتملت § في جميع الشعب (§ شعبة).":"✅ § completed in all sections (§ sections).","+ § إنجازات أخرى غير مقروءة.":"+ § other unread achievements.","نظرة تنفيذية":"Executive overview","حالة الوحدات":"Unit status","أداء المدرسين":"Teacher performance","المتأخرات":"Late items","قسم مهارات تطوير الذات — §:":"Self-Development Skills Department — §:","منتظم":"On track","§ من § وحدة-شعبة منجزة، و§ متأخرة":"§ of § unit-sections completed, and § late","إنجاز المدرسين من المستحق (§ من §)":"Teacher completion of what is due (§ of §)","تأكيد الطلاب للوحدات التي بدأت":"Student confirmation for started units","وحدات مكتملة في كل الشعب":"Units completed in all sections","الوحدة الجارية":"Current unit","حالة الوحدات الثماني":"Status of the eight units","§ • مكتملة (§)":"§ • completed (§)","§ • جارية (§)":"§ • in progress (§)","§ • قادمة":"§ • upcoming","توصيات المتابعة":"Follow-up recommendations","نسبة تأكيد الطلاب في § منخفضة (§%): يُنصح بتذكير الطلاب عبر المدرسين.":"Student confirmation rate in § is low (§%): it is recommended to remind students through teachers.","مكتملة":"Completed","تأكيد الطلاب: § / § (§%)":"Student confirmation: § / § (§%)","تأكيد الطلاب: لم تبدأ":"Student confirmation: not started","§ شعب • إنجاز من المستحق: §% (§ من §) • متأخرة: § • تأكيد الطلاب: §%":"§ sections • Completion of what is due: §% (§ of §) • Late: § • Student confirmation: §%","✅ لا توجد وحدات متأخرة حالياً.":"✅ No late units at the moment.","إعادة ضبط البيانات التجريبية":"Reset demo data","سيتم حذف كل تأكيدات المدرسين والطلاب والإشعارات. هل أنت متأكد؟":"All teacher and student confirmations and notifications will be deleted. Are you sure?","نعم، احذف":"Yes, delete","إلغاء":"Cancel","§ • مدرس — §":"§ • Teacher — §","عدد شعبك":"Number of your sections","إنجازك (§ من §)":"Your completion (§ of §)","شعبي ووحداتي":"My sections and units","الشعبة § — § طالباً":"Section § — § students","✔ تم التأكيد § — §:§":"✔ Confirmed § — §:§","تأكيد إتمام الوحدة":"Confirm unit completion","طلب خطة تعويض":"Request compensation plan","استفسار واتساب":"WhatsApp inquiry","؟":"?","مساعدة":"Help","لم تبدأ الوحدة بعد":"The unit has not started yet","استفسار عبر واتساب على الرقم §":"Inquiry via WhatsApp on number §","مركز المساعدة":"Help Center","سيتم تأكيد إتمام":"Completion will be confirmed for","للشعبة":"for section",". هذا الإجراء يتم مرة واحدة فقط ولا يمكن التراجع عنه، وسيصل إشعار لرئيس القسم.":". This action is done only once and cannot be undone, and a notification will reach the Head of Department.","تأكيد نهائي":"Final confirmation","— الشعبة":"— section","سبب التأخر (اختياري)":"Reason for delay (optional)","إرسال الطلب":"Send request","الطالب § • طالب — الشعبة §":"Student § • Student — Section §","شعبتك — المدرس: §":"Your section — Teacher: §","وحدات أكّدت إتمامها":"Units you confirmed","وحداتي":"My units","الأسبوعان §–§ • §–§":"Weeks §–§ • §–§","المدرس أكّد الإتمام":"Teacher confirmed completion","✔ أكّدت الإتمام — مراجعة: لا":"✔ You confirmed completion — Review: No","الأسبوع § • § – §":"Week § • § – §","✔ أكّدت الإتمام — مراجعة: نعم":"✔ You confirmed completion — Review: Yes","الأسبوع § • §–§":"Week § • §–§","قيد التدريس":"In progress","الأسبوعان §–§ • §–§ و§–§":"Weeks §–§ • §–§ and §–§","تأكيد إتمام §":"Confirm completion of §","هل تحتاج إلى مراجعة هذه الوحدة؟":"Do you need a review of this unit?","لا":"No","نعم":"Yes","يتم التأكيد مرة واحدة فقط لكل وحدة.":"Confirmation is done only once per unit.","تأكيد":"Confirm","مرحباً بك في النظام. هل هذه أول مرة تستخدمه؟ جولة سريعة تشرح لك الخطوات.":"Welcome to the system. Is this your first time using it? A quick tour explains the steps.","ابدأ الجولة":"Start the tour","لاحقاً":"Later","الإشعارات":"Notifications","🎬 وضع المحاكاة — بيانات تجريبية لا تؤثر على بياناتك":"🎬 Simulation mode — demo data that does not affect your data","إنهاء المحاكاة ✕":"End simulation ✕","• الأسبوع § • الوحدة الجارية: §":"• Week § • Current unit: §","مدرسون: § • تأكيدات طلاب: § • ابدأ التشغيل":"Teachers: § • Student confirmations: § • Start","▶ تشغيل":"▶ Play","بطيء":"Slow","متوسط":"Medium","سريع":"Fast","شاهد كـ:":"View as:","مدير السنة":"Year Director","مدرس §":"Teacher §","طالب":"Student","يناير":"January","فبراير":"February","مارس":"March","أبريل":"April","مايو":"May","يونيو":"June","يوليو":"July","أغسطس":"August","سبتمبر":"September","أكتوبر":"October","نوفمبر":"November","ديسمبر":"December","رئيس قسم مهارات تطوير الذات":"Head of Self-Development Skills Department","متأخرة":"Late","اسم المستخدم أو الرقم السري غير صحيح لهذا الدور.":"Username or password is incorrect for this role.","\\')\">تعبئة:":"Fill:","تعبئة سريعة للحسابات التجريبية":"Quick fill for demo accounts","(أول طالب في كل شعبة)":"(first student in each section)","تاريخ اليوم:":"Today's date:","لا توجد إشعارات.":"No notifications.","\\')\">تم الاطلاع":"Acknowledged","تم الرد":"Replied","\\')\">اتخاذ إجراء ✉️":"Take action ✉️","اتخاذ إجراء —":"Take action —","،":",","المدرس:":"Teacher:","• السبب:":"• Reason:","نوع الإجراء":"Action type","اعتماد خطة التعويض":"Approve compensation plan","طلب خطة تعويض تفصيلية":"Request a detailed compensation plan","تنبيه بالتأخر":"Late warning","الموعد النهائي":"Deadline","نص الرسالة (يمكنك تعديله)":"Message text (you can edit it)","إرسال للمدرس":"Send to teacher","نسخ النص (واتساب/بريد)":"Copy text (WhatsApp/email)","الأستاذ/":"Dr./","المحترم،\\§السلام عليكم ورحمة الله وبركاته،\\§":"Respectfully,\\§Peace be upon you and God's mercy and blessings,\\§","\\§\\§شاكرين لكم تعاونكم.\\§رئيس قسم مهارات تطوير الذات — مقرر §":"\\§\\§Thank you for your cooperation.\\§Head of Self-Development Skills Department — Course §","تم الاطلاع على طلبكم خطة التعويض للوحدة":"We have reviewed your request for a compensation plan for unit",") في الشعبة/الشعب:":") in section(s):","، وقد اعتُمدت الخطة. نأمل إنجاز الوحدة وتأكيدها في نظام المتابعة في موعد أقصاه":", and the plan has been approved. We hope the unit will be completed and confirmed in the tracking system by no later than","بخصوص طلبكم خطة التعويض للوحدة":"Regarding your request for a compensation plan for unit","في الشعبة/الشعب:":"in section(s):","، نرجو تزويدنا بالخطة التفصيلية (مواعيد المحاضرات التعويضية وآلية التنفيذ) في موعد أقصاه":", please provide us with the detailed plan (make-up lecture dates and the implementation method) by no later than","ليتسنى اعتمادها.":"so that it can be approved.","نفيدكم بأن موعد إنجاز الوحدة":"We inform you that the completion date of unit",") قد انتهى ولم يُسجَّل تأكيد إتمامها في النظام للشعبة/الشعب:":") has passed and no completion confirmation has been recorded in the system for section(s):",". نرجو تأكيد الإتمام أو رفع طلب خطة تعويض في موعد أقصاه":". Please confirm completion or submit a compensation plan request by no later than","تم نسخ النص":"Text copied","تعذر النسخ تلقائياً — حدّد النص وانسخه":"Automatic copy failed — select the text and copy it","اكتب نص الرسالة":"Write the message text","في الشعبة":"in section","أُرسلت الرسالة إلى المدرس":"Message sent to the teacher","الرسائل المرسلة إلى المدرسين":"Messages sent to teachers","اطّلع المدرس":"Teacher read it","لم يطّلع بعد":"Not read yet","تمت إعادة الضبط":"Reset done","إشعارات أخرى غير مقروءة في تبويب «الإشعارات».":"other unread notifications in the \"Notifications\" tab.","⚠️ تأخر المدرس":"⚠️ Teacher delay","عن إنهاء":"in completing","(الموعد":"(deadline",") في الشعب:":") in sections:","\\')\">مراسلة المدرس ✉️":"Message the teacher ✉️","إنجاز المدرسين (":"Teacher completion (","وحدة-شعبة)":"unit-sections)","تأكيد الطلاب للوحدات التي بدأت (":"Student confirmation for started units (","إجمالي الطلاب في":"Total students in","شعبة":"sections","رئيس القسم — كل الشعب §–§":"Head of Department — all sections §–§","• الموعد النهائي":"• Deadline","تأكيد المدرسين:":"Teacher confirmation:","تأكيد الطلاب:":"Student confirmation:","%) • طلبوا المراجعة:":"%) • Requested review:","— المدرس:":"— Teacher:","طالباً":"students","• مراجعة":"• review","✉️ رسالة من رئيس القسم —":"✉️ Message from the Head of Department —","تجاوزت موعدها (":"passed its deadline (","— يرجى التأكيد أو طلب خطة تعويض.":"— please confirm or request a compensation plan.","إنجازك (":"Your completion (","مدرس —":"Teacher —","✔ تم التأكيد":"✔ Confirmed","§=\"لم تبدأ الوحدة بعد\"":"§=\"The unit has not started yet\"","\\')\">تأكيد إتمام الوحدة":"Confirm unit completion","طُلبت خطة تعويض":"Compensation plan requested","اعتُمدت الخطة — الموعد":"Plan approved — deadline","مطلوب تفاصيل أكثر":"More details required","\\')\">طلب خطة تعويض":"Request compensation plan","\\')\">تأكيد نهائي":"Final confirmation","تم التأكيد مسبقاً":"Already confirmed","أكّد المدرس":"Teacher confirmed","إتمام":"completion","تم تأكيد إتمام الوحدة":"Unit completion confirmed","\\')\">إرسال الطلب":"Send request","طلب المدرس":"Teacher requested","خطة تعويض للوحدة":"compensation plan for unit","— السبب:":"— Reason:","أُرسل طلب خطة التعويض":"Compensation plan request sent","شعبتك — المدرس:":"Your section — Teacher:","طالب — الشعبة":"Student — Section","✔ أكّدت الإتمام — مراجعة:":"✔ You confirmed completion — Review:","تأكيد إتمام":"Confirm completion","\\')\">تأكيد":"Confirm","تم تسجيل تأكيدك":"Your confirmation has been recorded","سجّل الدخول":"Sign in","اعرف وحداتك":"Know your units","أكّد إتمام الوحدة":"Confirm unit completion","تذكّر":"Remember","اختر الشعبة":"Choose the section","تابع الطلاب":"Follow the students","عند التأخر":"When you are late","الدخول":"Sign in","\\')\">ابدأ الجولة":"Start the tour","\\')\">لاحقاً":"Later","إن لم تجد إجابتك فتواصل مع مدرس شعبتك:":"If you can't find your answer, contact your section teacher:","مركز المساعدة —":"Help Center —","نتائج البحث عن «":"Search results for \"","لا توجد نتائج. جرّب كلمة أخرى مثل: تأكيد، مراجعة، الدخول.":"No results. Try another word such as: confirm, review, sign in.","تم حفظ التقرير":"Report saved","تم تنزيل التقرير":"Report downloaded","مصفوفة الإنجاز":"Completion matrix","تقرير إنجاز الوحدات الدراسية حسب الشعبة":"Unit Completion Report by Section","مقرر مهارات الاتصال للمسار الصحي (§) — جامعة حائل — إدارة السنة الأولى المشتركة للكليات الصحية والطبية — الفصل الثاني §هـ / §م (§)":"Communication Skills for the Health Track (§) — University of Ha'il — Common First Year Administration for Health and Medical Colleges — Second Semester §H / § (§)","حتى تاريخ:":"As of:","| إعداد:":"| Prepared by:","إنجاز المدرسين:":"Teacher completion:","وحدة-شعبة) • وحدات-شعب متأخرة:":"unit-sections) • Late unit-sections:","• تأكيد الطلاب للوحدات التي بدأت:":"• Student confirmation for started units:","عدد الطلاب":"Number of students","الوحدات المنجزة":"Units completed","نسبة الإنجاز":"Completion rate","عدد الشعب المنجزة":"Sections completed","دليل الألوان:":"Color legend:","«أُنجزت» تعني أن المدرس أكّد إتمام الوحدة للشعبة في النظام. «متأخرة» تعني انتهاء موعد الوحدة دون تأكيد.":"\"Completed\" means the teacher confirmed unit completion for the section in the system. \"Late\" means the unit's period ended without confirmation.","&§صفحة &§ من &§":"&§Page &§ of &§","تأكيد الطلاب":"Student confirmation","تأكيد الطلاب لإتمام الوحدات حسب الشعبة":"Student confirmation of unit completion by section","النسبة = عدد الطلاب المؤكدين ÷ عدد طلاب الشعبة (للوحدات التي بدأت فقط)":"Percentage = number of confirming students ÷ number of students in the section (for started units only)","الأخضر: §% فأكثر • الأصفر: من §% إلى أقل من §% • الأحمر: أقل من §%":"Green: §% or more • Yellow: §% to less than §% • Red: less than §%","طلبوا المراجعة":"Requested review","المتوسط العام":"Overall average","جارٍ إعداد التقرير…":"Preparing the report…","تعذر تحميل مكتبة §، تحقق من الاتصال بالإنترنت":"Could not load the § library, check your internet connection","نظام متابعة §":"§ Tracking System","تقرير إنجاز الوحدات §":"§ Unit Completion Report","تعذر إنشاء ملف §":"Could not create the § file","يحتاج متابعة":"Needs follow-up","متأخر — يحتاج متابعة":"Late — needs follow-up","مكتمل":"Completed","التواصل مع":"Contact","و":"and","بشأن":"regarding",": متأخرة في":": late in","شعبة منذ":"sections for","يوماً.":"days.","نسبة تأكيد الطلاب في":"Student confirmation rate in","منخفضة (":"is low (","%): يُنصح بتذكير الطلاب عبر المدرسين.":"%): it is recommended to remind students through teachers.","لا توجد إجراءات مطلوبة الآن. سير العمل منتظم.":"No actions required now. Work is on track.","اكتملت":"Completed","في جميع الشعب (":"in all sections (","شعبة).":"sections).","أنجز المدرس":"Teacher completed","جميع شعبه (":"all their sections (",") في":") in","تأخر إنجاز":"Delay in completing","في":"in","يوماً —":"days —","إنجازات أخرى غير مقروءة.":"other unread achievements.","وحدة-شعبة منجزة، و":"unit-sections completed, and","إنجاز المدرسين من المستحق (":"Teacher completion of what is due (","• متأخرة في":"• late in","يوماً":"days","لم تبدأ":"Not started","شعب • إنجاز من المستحق:":"sections • Completion of what is due:",") • متأخرة:":") • Late:","• تأكيد الطلاب:":"• Student confirmation:","— متأخرة منذ":"— late for","مدير السنة الأولى — متابعة الأقسام":"First Year Director — Departments follow-up","الملخص التنفيذي":"Executive summary","التقرير التنفيذي لمدير السنة الأولى":"Executive Report for the First Year Director","مقرر مهارات الاتصال للمسار الصحي (§) — قسم مهارات تطوير الذات — جامعة حائل — الفصل الثاني §هـ / §م":"Communication Skills for the Health Track (§) — Self-Development Skills Department — University of Ha'il — Second Semester §H / §","الحالة العامة:":"Overall status:","المؤشر":"Indicator","القيمة":"Value","ملاحظة":"Note","نسبة إنجاز المدرسين (من المستحق)":"Teacher completion rate (of what is due)","وحدة-شعبة":"unit-sections","نسبة تأكيد الطلاب (للوحدات التي بدأت)":"Student confirmation rate (started units)","تجاوزت موعدها دون تأكيد المدرس":"Passed their deadline without teacher confirmation","وحدات":"units","إجمالي الشعب / الطلاب":"Total sections / students","حالة الوحدات الدراسية في جميع الشعب":"Unit status in all sections","منجزة":"Completed","الحالة":"Status","أداء المدرسين في إنجاز الوحدات":"Teacher performance in completing units","عدد الشعب":"Number of sections","المستحق":"Due","منجز":"Completed","متأخر":"Late","تقرير مدير السنة الأولى §":"First Year Director report §","ظروف الإجازة الرسمية":"Official holiday circumstances","تأخر في تغطية المحتوى":"Delay in covering the content","غياب طلاب في الأسبوع الأخير":"Student absences in the last week","أكّد":"Confirmed","⚠️ طلب خطة تعويض":"⚠️ Compensation plan request","• الأسبوع":"• Week","• الوحدة الجارية:":"• Current unit:","مدرسون:":"Teachers:","/§ • تأكيدات طلاب:":"/§ • Student confirmations:","ابدأ التشغيل":"Start","⏸ إيقاف مؤقت":"⏸ Pause","① اختر دورك: «":"① Choose your role: \"","② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً (":"② Press \"Fill\" to type the demo account automatically (","③ اضغط «دخول»":"③ Press “Sign in”","نضغط «خروج» للانتقال إلى دور آخر":"We press \"Sign out\" to switch to another role","§ للشعبة":"§ for section","🎬 جولة موجّهة: سترى المؤشر يضغط الأزرار فعلياً، والبيانات تجريبية ولا تمس بياناتك. التاريخ المحاكى: §.":"🎬 Guided tour: you will see the cursor actually press buttons, and the data is demo data that does not touch your data. Simulated date: §.","هذه لوحة رئيس القسم.":"This is the Head of Department dashboard.","مؤشرات الإنجاز: نسبة المدرسين والطلاب والوحدات المتأخرة.":"Completion indicators: percentage of teachers, students and late units.","⚠️ تنبيه أحمر وامض: المدرس تأخر عن إنهاء وحدة. نريد مراسلته.":"⚠️ Blinking red alert: a teacher is late finishing a unit. We want to message them.","مراسلة":"Message","نضغط «مراسلة المدرس» لاتخاذ إجراء":"We press \"Message the teacher\" to take action","اختر نوع الإجراء: اعتماد خطة / طلب تفاصيل / تنبيه بالتأخر.":"Choose the action type: approve plan / request details / late warning.","إرسال":"Send","ثم «إرسال للمدرس»":"Then \"Send to teacher\"","✉️ وصلت رسالة رئيس القسم إلى المدرس.":"✉️ The Head of Department's message reached the teacher.","«تم الاطلاع» لإيقاف الوميض":"\"Acknowledged\" to stop the blinking","اختر شعبتك من هنا.":"Choose your section from here.","اضغط «تأكيد إتمام الوحدة» عند الانتهاء من تدريس §":"Press \"Confirm unit completion\" when you finish teaching §","رسالة تأكيد: يتم مرة واحدة ولا يمكن التراجع.":"Confirmation message: done once and cannot be undone.","نختار «تأكيد نهائي»":"We choose \"Final confirmation\"","طلب خطة":"Request plan","وإذا تأخرت وحدة: «طلب خطة تعويض» يصل رئيس القسم كتنبيه أحمر.":"And if a unit is late: \"Request compensation plan\" reaches the Head of Department as a red alert.","أول طالب في":"First student in","الطالب يضغط «تأكيد إتمام الوحدة»":"The student presses \"Confirm unit completion\"","§[§=§][§=\"نعم\"]":"§[§=§][§=\"Yes\"]","يجيب: هل تحتاج مراجعة؟ نختار «نعم»":"Answers: do you need a review? We choose \"Yes\"","ثم «تأكيد»":"Then \"Confirm\"","تقدّم الطالب يظهر هنا، والتأكيد مرة واحدة لكل وحدة.":"The student's progress appears here, and confirmation is once per unit.","✅ تنبيه أخضر وامض: المدرس أكّد إتمام § للشعبة §.":"✅ Blinking green alert: teacher confirmed completion of § for section §.","تبويب «الوحدات»: نسبة الإنجاز لكل وحدة":"\"Units\" tab: completion rate for each unit","تبويب «الشعب والطلاب»: أرقام تأكيد الطلاب ومن طلب المراجعة":"\"Sections and students\" tab: student confirmation numbers and who requested review","ومن هنا يخرج رئيس القسم تقرير § لمصفوفة الإنجاز.":"And from here the Head of Department exports the § report for the completion matrix.","مدير السنة الأولى يرى تنبيهات وامضة: 🔴 للتأخر و🟢 للإنجاز.":"The First Year Director sees blinking alerts: 🔴 for delays and 🟢 for completions.","تبويب «أداء المدرسين»":"\"Teacher performance\" tab","تبويب «المتأخرات»: من تأخر وكم يوماً":"\"Late items\" tab: who is late and for how many days","وتقرير § تنفيذي بخمس أوراق.":"And a five-sheet executive § report.","✅ انتهت الجولة":"✅ Tour finished","✅ انتهت الجولة. ماذا تريد الآن؟":"✅ Tour finished. What would you like now?","تم إيقاف الجولة":"Tour stopped","↻ إعادة الجولة":"↻ Replay tour","إنهاء":"End","● جولة مباشرة":"● Live tour","⏭ تخطي":"⏭ Skip","✕ إنهاء":"✕ End","▶ متابعة":"▶ Resume","§ • طالب — الشعبة §":"§ • Student — Section §","⚠️ تأخر المدرس § عن إنهاء § (الموعد §) في الشعب: §":"⚠️ Teacher § is late completing § (deadline §) in sections: §","مراسلة المدرس ✉️":"Message the teacher ✉️","⚠️ تأخر إنجاز § في § من § شعبة منذ § يوماً — §: § | §: §":"⚠️ Delay completing § in § of § sections for § days — §: § | §: §","⚠️ تأخر إنجاز § في § من § شعبة منذ § يوماً — §: §":"⚠️ Delay completing § in § of § sections for § days — §: §","المتأخرات (§)":"Late items (§)","§ • متأخرة (§)":"§ • late (§)","التواصل مع § و§ بشأن §: متأخرة في § شعبة منذ § يوماً.":"Contact § and § regarding §: late in § sections for § days.","التواصل مع § بشأن §: متأخرة في § شعبة منذ § يوماً.":"Contact § regarding §: late in § sections for § days.","تأكيد المدرسين: § / § • متأخرة في § شعبة منذ § يوماً":"Teacher confirmation: § / § • late in § sections for § days","§ — متأخرة منذ § يوماً":"§ — late for § days","الموعد النهائي § • § من § شعبة":"Deadline § • § of § sections","⚠️ § تجاوزت موعدها (§) في الشعب: § — يرجى التأكيد أو طلب خطة تعويض.":"⚠️ § passed its deadline (§) in sections: § — please confirm or request a compensation plan.","اتخاذ إجراء — § / §":"Take action — § / §","المدرس: §":"Teacher: §","✉️ رسالة من رئيس القسم — § / §":"✉️ Message from the Head of Department — § / §","— § / §":"— § / §","حتى تاريخ: § | إعداد: رئيس قسم مهارات تطوير الذات":"As of: § | Prepared by: Head of Self-Development Skills Department","حتى تاريخ: § | إعداد: مدير السنة الأولى":"As of: § | Prepared by: First Year Director","حتى تاريخ: §":"As of: §","إنجاز المدرسين: §% (§ من § وحدة-شعبة) • وحدات-شعب متأخرة: § • تأكيد الطلاب للوحدات التي بدأت: §%":"Teacher completion: §% (§ of § unit-sections) • Late unit-sections: § • Student confirmation for started units: §%","الحالة العامة: متأخر — يحتاج متابعة":"Overall status: Late — needs follow-up","الحالة العامة: منتظم":"Overall status: On track","الحالة العامة: مكتمل":"Overall status: Completed","§ من § وحدة-شعبة":"§ of § unit-sections","§ من § تأكيد":"§ of § confirmations","من § وحدات":"of § units","§ طالباً":"§ students","§. التواصل مع § و§ بشأن §: متأخرة في § شعبة منذ § يوماً.":"§. Contact § and § regarding §: late in § sections for § days.","§. التواصل مع § بشأن §: متأخرة في § شعبة منذ § يوماً.":"§. Contact § regarding §: late in § sections for § days.","§. نسبة تأكيد الطلاب في § منخفضة (§%): يُنصح بتذكير الطلاب عبر المدرسين.":"§. Student confirmation rate in § is low (§%): it is recommended to remind students through teachers.","الفصل الثالث: العمل التطوعي في المجال الصحي + الاختبار القصير الأول في الأسبوع §":"Chapter 3: Volunteer work in the health field + First short quiz in week §","الفصل الرابع: الذكاء التواصلي، الذكاءات المتعددة والذكاء العاطفي":"Chapter 4: Communicative intelligence, multiple intelligences and emotional intelligence","الفصل السادس: أدوات الاتصال في المجال الصحي + العروض التقديمية":"Chapter 6: Communication tools in the health field + Presentations","① اختر دورك: «رئيس القسم»":"① Choose your role: “Head of Department”","① اختر دورك: «المدرس»":"① Choose your role: “Teacher”","① اختر دورك: «الطالب»":"① Choose your role: “Student”","① اختر دورك: «مدير السنة الأولى»":"① Choose your role: “First Year Director”","② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً (رئيس القسم)":"② Press “Fill” to type the demo account automatically (Head of Department)","② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً (مدير السنة الأولى)":"② Press “Fill” to type the demo account automatically (First Year Director)","② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً (§)":"② Press “Fill” to type the demo account automatically (§)","② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً (أول طالب في §)":"② Press “Fill” to type the demo account automatically (first student in §)","طلب المدرس § خطة تعويض للوحدة § في الشعبة §.":"Teacher § requested a compensation plan for unit § in section §.","طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: §":"Teacher § requested a compensation plan for unit § in section § — Reason: §","أكّد المدرس § إتمام § للشعبة §.":"Teacher § confirmed completion of § for section §.","⚠️ طلب المدرس § خطة تعويض للوحدة § في الشعبة §.":"⚠️ Teacher § requested a compensation plan for unit § in section §.","✅ طلب المدرس § خطة تعويض للوحدة § في الشعبة §.":"✅ Teacher § requested a compensation plan for unit § in section §.","⚠️ أكّد المدرس § إتمام § للشعبة §.":"⚠️ Teacher § confirmed completion of § for section §.","تشغيل محاكاة النظام (جولة بمؤشر)":"Run system simulation (guided tour with cursor)","طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: تأخر في تغطية المحتوى.":"Teacher § requested a compensation plan for unit § in section § — Reason: delay in covering the content.","طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: غياب طلاب في الأسبوع الأخير.":"Teacher § requested a compensation plan for unit § in section § — Reason: student absences in the last week.","طلب المدرس § خطة تعويض للوحدة § في الشعبة § — السبب: ظروف الإجازة الرسمية.":"Teacher § requested a compensation plan for unit § in section § — Reason: official holiday circumstances.","اكتملت § في جميع الشعب (§ شعبة).":"§ completed in all sections (§ sections).","لا توجد وحدات متأخرة حالياً.":"No late units at the moment.","وضع المحاكاة — بيانات تجريبية لا تؤثر على بياناتك":"Simulation mode — demo data that does not affect your data","تأخر المدرس":"Teacher delay","رسالة من رئيس القسم —":"Message from the Head of Department —","جولة موجّهة: سترى المؤشر يضغط الأزرار فعلياً، والبيانات تجريبية ولا تمس بياناتك. التاريخ المحاكى: §.":"Guided tour: you will see the cursor actually press buttons, and the data is demo data that does not touch your data. Simulated date: §.","تنبيه أحمر وامض: المدرس تأخر عن إنهاء وحدة. نريد مراسلته.":"Blinking red alert: a teacher is late finishing a unit. We want to message them.","وصلت رسالة رئيس القسم إلى المدرس.":"The Head of Department's message reached the teacher.","تنبيه أخضر وامض: المدرس أكّد إتمام § للشعبة §.":"Blinking green alert: teacher confirmed completion of § for section §.","انتهت الجولة":"Tour finished","انتهت الجولة. ماذا تريد الآن؟":"Tour finished. What would you like now?","تأخر المدرس § عن إنهاء § (الموعد §) في الشعب: §":"Teacher § is late completing § (deadline §) in sections: §","تأخر إنجاز § في § من § شعبة منذ § يوماً — §: § | §: §":"Delay completing § in § of § sections for § days — §: § | §: §","تأخر إنجاز § في § من § شعبة منذ § يوماً — §: §":"Delay completing § in § of § sections for § days — §: §","§ تجاوزت موعدها (§) في الشعب: § — يرجى التأكيد أو طلب خطة تعويض.":"§ passed its deadline (§) in sections: § — please confirm or request a compensation plan.","رسالة من رئيس القسم — § / §":"Message from the Head of Department — § / §"};
+var MON_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var AR_RE=/[\u0600-\u06FF]/;
+function langLabel(){ return LANG==='en' ? '🌐 عربي' : '🌐 English'; }
+function i18nSkel(core){
+  var toks=[];
+  var key=core.replace(/\s+/g,' ').replace(/[A-Za-z0-9#][A-Za-z0-9#_.\/\-]*(?: [A-Za-z0-9#][A-Za-z0-9#_.\/\-]*)*/g,function(t){
+    var tail='',m=/[.\-\/_]+$/.exec(t); if(m){ tail=m[0]; t=t.slice(0,-tail.length); }
+    if(!t) return tail; toks.push(t); return '§'+tail; });
+  var res=[],pos=0,ti=0,k2='';
+  key.replace(/§(?:[،,]\s*§)+|§/g,function(m,off){ k2+=key.slice(pos,off)+'§'; pos=off+m.length; var cnt=(m.match(/§/g)||[]).length; res.push(toks.slice(ti,ti+cnt).join(', ')); ti+=cnt; return m; });
+  k2+=key.slice(pos);
+  return {key:k2,toks:res};
+}
+function T(s){
+  if(LANG!=='en' || typeof s!=='string' || !s) return s;
+  var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s), core=m[2]; if(!core) return s;
+  core=core.replace(new RegExp('(\\d{1,2}) ('+MONTHS.join('|')+')','g'),function(_,d,mo){ return d+' '+MON_EN[MONTHS.indexOf(mo)]; });
+  if(!AR_RE.test(core)) return m[1]+core+m[3];
+  var sk=i18nSkel(core.trim()), en=I18N[sk.key.trim()];
+  if(en==null) return m[1]+core+m[3];
+  var i=0, ok=true;
+  var out=en.replace(/§/g,function(){ if(i>=sk.toks.length){ ok=false; return ''; } return sk.toks[i++]; });
+  if(!ok || i!==sk.toks.length) return m[1]+core+m[3];
+  return m[1]+out+m[3];
+}
+var TR_ATTRS=['title','placeholder','aria-label','alt'];
+function trNode(n){ var v=n.nodeValue; if(v && AR_RE.test(v)){ var t=T(v); if(t!==v) n.nodeValue=t; } }
+function trTree(root){
+  if(LANG!=='en' || !root) return;
+  if(root.nodeType===3){ trNode(root); return; }
+  if(root.nodeType!==1) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[];
+  while((n=w.nextNode())){ var p=n.parentNode; if(p && (p.nodeName==='SCRIPT'||p.nodeName==='STYLE')) continue; list.push(n); }
+  list.forEach(trNode);
+  var els=root.querySelectorAll('[title],[placeholder],[aria-label],[alt]'); var all=[root].concat([].slice.call(els));
+  all.forEach(function(e){ TR_ATTRS.forEach(function(a){ var v=e.getAttribute && e.getAttribute(a); if(v && AR_RE.test(v)){ var t=T(v); if(t!==v) e.setAttribute(a,t); } }); });
+}
+var i18nObs=new MutationObserver(function(muts){
+  if(LANG!=='en') return;
+  muts.forEach(function(m){
+    if(m.type==='characterData'){ trNode(m.target); return; }
+    for(var i=0;i<m.addedNodes.length;i++) trTree(m.addedNodes[i]);
+  });
+});
+i18nObs.observe(document.body,{childList:true,subtree:true,characterData:true});
+function applyLangShell(){
+  var h=document.documentElement;
+  h.setAttribute('lang',LANG); h.setAttribute('dir',LANG==='en'?'ltr':'rtl'); h.setAttribute('data-lang',LANG);
+  document.title = LANG==='en' ? 'FCOM001 Unit Tracker' : 'متابعة وحدات FCOM001';
+}
+function toggleLang(){
+  LANG = LANG==='en' ? 'ar' : 'en';
+  try{ localStorage.setItem('fcom_lang',LANG); }catch(e){}
+  try{ if(typeof closeModal==='function') closeModal(); }catch(e){}
+  applyLangShell(); render();
+  if(LANG==='en') trTree(document.body);
+}
+function safeSheetName(n,used){ n=String(n).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31).trim()||'Sheet'; var b=n,i=2; while(used[n]){ n=b.slice(0,28)+' '+(i++); } used[n]=1; return n; }
+function trFormula(f){ return String(f).replace(/"([^"]*)"/g,function(_,s){ return '"'+T(s)+'"'; }); }
+function trWorkbook(wb){
+  if(LANG!=='en') return;
+  try{ wb.creator=T(wb.creator); }catch(e){}
+  var used={};
+  wb.worksheets.forEach(function(ws){
+    try{ ws.name=safeSheetName(T(ws.name),used); }catch(e){}
+    (ws.views||[]).forEach(function(v){ if(v.rightToLeft) v.rightToLeft=false; });
+    ws.eachRow({includeEmpty:false},function(row){ row.eachCell({includeEmpty:false},function(c){
+      var v=c.value;
+      if(typeof v==='string'){ var t=T(v); if(t!==v) c.value=t; }
+      else if(v && typeof v==='object' && v.formula){ var f=trFormula(v.formula); if(f!==v.formula) c.value={formula:f,result:v.result}; }
+      var a=c.alignment; if(a && a.horizontal==='right'){ var b=Object.assign({},a); b.horizontal='left'; c.alignment=b; }
+    }); });
+    if(ws.headerFooter){ ['oddFooter','oddHeader','evenFooter','evenHeader'].forEach(function(k){ if(typeof ws.headerFooter[k]==='string') ws.headerFooter[k]=T(ws.headerFooter[k]); }); }
+  });
+}
+applyLangShell();
+
+render();
+if(LANG==="en") trTree(document.body);
+</script>
+</body>
+</html>
