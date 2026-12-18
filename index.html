@@ -363,7 +363,7 @@ function renderLogin(){
    + '<div class="quick"><div class="muted" style="margin-bottom:6px">تعبئة سريعة للحسابات التجريبية'+(r==='student'?' (أول طالب في كل شعبة)':'')+':</div><div class="chips">'+q+'</div>'
    + (r==='student'?'<div class="muted" style="margin-top:8px">الرقم السري للطالب: <b dir="ltr">FCOM#</b> + آخر 4 أرقام من رقمه الجامعي.</div>':'')
    + '<div style="text-align:center;margin-top:12px"><button class="chip" type="button" onclick="openHelp(ui.loginRole)">كيف أدخل؟ مساعدة</button></div>'
-   + '<div style="text-align:center;margin-top:10px"><button class="btn green" type="button" onclick="tourStart()">🎬 تشغيل محاكاة النظام (جولة بمؤشر)</button> <button class="btn sec" type="button" onclick="demoStart()">⏩ عرض الفصل كاملاً</button><div class="muted" style="margin-top:4px">جولة تُريك أين يضغط كل مستخدم وماذا يختار، ببيانات تجريبية</div></div>'
+   + '<div style="text-align:center;margin-top:10px"><button class="btn green" type="button" onclick="tourStart()">🎬 تشغيل محاكاة النظام (جولة بمؤشر)</button><div class="muted" style="margin-top:4px">جولة تُريك أين يضغط كل مستخدم وماذا يختار، ببيانات تجريبية</div></div>'
    + '</div></div></div>';
 }
 
@@ -1214,7 +1214,7 @@ async function tourRun(){
 function tourEnd(done){
   var b=tEl('tour-bub'); tRing(null); var c=document.getElementById('tour-cur'); if(c) c.remove();
   b.className='mid pop'; b.style.left='50%'; b.style.top='50%';
-  b.innerHTML='<div class="tb">'+(done?'✅ انتهت الجولة. ماذا تريد الآن؟':'تم إيقاف الجولة')+'</div><div class="tbtns"><button class="dm-b big" onclick="tourStart()">↻ إعادة الجولة</button><button class="dm-b big" onclick="tourToTimelapse()">⏩ عرض الفصل كاملاً</button><button class="dm-b big" onclick="tourStop()">إنهاء</button></div>';
+  b.innerHTML='<div class="tb">'+(done?'✅ انتهت الجولة. ماذا تريد الآن؟':'تم إيقاف الجولة')+'</div><div class="tbtns"><button class="dm-b big" onclick="tourStart()">↻ إعادة الجولة</button><button class="dm-b big" onclick="tourStop()">إنهاء</button></div>';
   var p=document.getElementById('tour-bar'); if(p) p.style.display='none'; var g=document.getElementById('tour-prog'); if(g) g.style.width='100%';
 }
 function tourClean(){ ['tour-bar','tour-cur','demobar','tour-bub','tour-ring','tour-prog'].forEach(function(i){ var e=document.getElementById(i); if(e) e.remove(); }); }
