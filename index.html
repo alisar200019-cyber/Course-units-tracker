@@ -146,6 +146,16 @@ th{background:#dff3e4;color:#14532d;font-weight:800;border-color:#b7e0c3}
 .dm-b{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:700;min-height:36px}
 .dm-b.on{background:#dff3e4;color:#14532d;border-color:#dff3e4}
 body.demo{padding-bottom:230px}
+body.tour{padding-bottom:30px;padding-top:150px}
+#tour-bar{position:fixed;top:0;left:0;right:0;z-index:9990;background:#0b3d3f;color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
+#tour-cap{font-size:15px;font-weight:700;line-height:1.7;min-height:52px}
+#tour-cur{position:fixed;z-index:9995;pointer-events:none;width:34px;height:34px;transition:left .9s cubic-bezier(.4,0,.2,1),top .9s cubic-bezier(.4,0,.2,1);margin:-4px 0 0 -6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+#tour-cur i{position:absolute;left:-10px;top:-10px;width:30px;height:30px;border-radius:50%;background:rgba(225,29,72,.55);transform:scale(0);opacity:0}
+#tour-cur.tap i{animation:tap .26s ease-out}
+@keyframes tap{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.tour-hl{outline:4px solid #f59e0b!important;outline-offset:3px;box-shadow:0 0 0 8px rgba(245,158,11,.25)!important;border-radius:10px;transition:outline .2s}
+body.tour #modal{z-index:9980}
+body.tour{-webkit-user-select:none;user-select:none}
 body.demo .wa,body.demo .help-fab{display:none}
 .wa{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 14px;border-radius:99px;background:#15803d;color:#fff;font-weight:700;font-size:14px;line-height:1.3;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .wa:active{background:#116530}
@@ -314,7 +324,7 @@ function doLogin(){
   ui.err=''; ui.tab = r==='student' ? 'units' : (r==='teacher' ? 'secs' : 'overview'); ui.sec=null;
   render();
 }
-function logout(){ if(DEMO){ demoExit(); return; } cur=null; try{ sessionStorage.removeItem('fcom_sess'); }catch(e){} ui.err=''; render(); }
+function logout(){ if(DEMO && !TOUR){ demoExit(); return; } cur=null; try{ sessionStorage.removeItem('fcom_sess'); }catch(e){} ui.err=''; render(); }
 
 function renderLogin(){
   var r = ui.loginRole;
@@ -335,7 +345,7 @@ function renderLogin(){
    + '<div class="quick"><div class="muted" style="margin-bottom:6px">تعبئة سريعة للحسابات التجريبية'+(r==='student'?' (أول طالب في كل شعبة)':'')+':</div><div class="chips">'+q+'</div>'
    + (r==='student'?'<div class="muted" style="margin-top:8px">الرقم السري للطالب: <b dir="ltr">FCOM#</b> + آخر 4 أرقام من رقمه الجامعي.</div>':'')
    + '<div style="text-align:center;margin-top:12px"><button class="chip" type="button" onclick="openHelp(ui.loginRole)">كيف أدخل؟ مساعدة</button></div>'
-   + '<div style="text-align:center;margin-top:10px"><button class="btn green" type="button" onclick="demoStart()">🎬 تشغيل محاكاة النظام</button><div class="muted" style="margin-top:4px">عرض تلقائي للفصل كاملاً ببيانات تجريبية</div></div>'
+   + '<div style="text-align:center;margin-top:10px"><button class="btn green" type="button" onclick="tourStart()">🎬 تشغيل محاكاة النظام (جولة بمؤشر)</button> <button class="btn sec" type="button" onclick="demoStart()">⏩ عرض الفصل كاملاً</button><div class="muted" style="margin-top:4px">جولة تُريك أين يضغط كل مستخدم وماذا يختار، ببيانات تجريبية</div></div>'
    + '</div></div></div>';
 }
 
@@ -656,7 +666,7 @@ var HELP_TRB=[
  ['الأزرار لا تستجيب','حدّث الصفحة، وتأكد من اتصالك بالإنترنت. على الآيفون افتح الرابط في Safari.'],
  ['كيف أضيف النظام على شاشة الجوال؟','في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي Chrome على أندرويد اضغط القائمة ثم «إضافة إلى الشاشة الرئيسية».']
 ];
-function helpWelcomeSeen(role){ try{ return localStorage.getItem('fcom_help_'+role)==='1'; }catch(e){ return !!(window.__hs&&window.__hs[role]); } }
+function helpWelcomeSeen(role){ if(typeof TOUR!=='undefined' && TOUR) return true; try{ return localStorage.getItem('fcom_help_'+role)==='1'; }catch(e){ return !!(window.__hs&&window.__hs[role]); } }
 function helpWelcomeDismiss(role){ try{ localStorage.setItem('fcom_help_'+role,'1'); }catch(e){ (window.__hs=window.__hs||{})[role]=1; } }
 function welcome(role){
   if(helpWelcomeSeen(role)) return '';
@@ -1086,6 +1096,112 @@ function demoExit(){
   try{ localStorage.removeItem('fcom_demo_sim_dummy'); localStorage.removeItem('fcom001_demo_sim'); }catch(e){}
   KEY=DEMO_KEY0; MEM=null; S=load(); cur=null; ui.err=''; render();
 }
+
+/* ===================== جولة موجّهة بمؤشر ===================== */
+var TOUR=false, tour={paused:false,stopped:false,skip:false,run:0};
+function tsleep(ms){ return new Promise(function(res){ var t0=Date.now(); (function w(){ if(tour.stopped||tour.skip) return res(); if(tour.paused){ t0+=100; setTimeout(w,100); return; } if(Date.now()-t0>=ms) return res(); setTimeout(w,60); })(); }); }
+function tFind(sel,txt){
+  var list=document.querySelectorAll(sel);
+  for(var i=0;i<list.length;i++){ var e=list[i]; if(e.disabled) continue; if(!txt || (e.textContent||'').indexOf(txt)>-1) return e; }
+  return null;
+}
+function tUnit(uid,btnTxt){
+  var us=document.querySelectorAll('.unit');
+  for(var i=0;i<us.length;i++){ if(us[i].textContent.indexOf('— ')>-1 && us[i].querySelector('b') && us[i].querySelector('b').textContent===uid){ var bs=us[i].querySelectorAll('button'); for(var j=0;j<bs.length;j++){ if(!bs[j].disabled && bs[j].textContent.indexOf(btnTxt)>-1) return bs[j]; } } }
+  return null;
+}
+function tCap(t){ var c=document.getElementById('tour-cap'); if(c) c.textContent=t; }
+function tCursor(){ var c=document.getElementById('tour-cur'); if(!c){ c=document.createElement('div'); c.id='tour-cur'; c.innerHTML='<svg width="34" height="34" viewBox="0 0 24 24"><path d="M5 2l14 10-6.2 1.2L16 21l-3 1-3.2-7.6L5 18z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg><i></i>'; document.body.appendChild(c); c.style.left='50%'; c.style.top='45%'; } return c; }
+function tHl(el,on){ if(el) el.classList.toggle('tour-hl',!!on); }
+async function tShow(el,text,ms){ // يشير فقط دون ضغط
+  if(!el||tour.stopped) return; tCap(text); el.scrollIntoView({block:'center',behavior:'smooth'}); await tsleep(500);
+  var r=el.getBoundingClientRect(), c=tCursor(); c.style.left=(r.left+r.width/2)+'px'; c.style.top=(r.top+Math.min(r.height/2,60))+'px'; tHl(el,true); await tsleep(ms||3000); tHl(el,false); tour.skip=false;
+}
+async function tClick(el,text,ms){ // يشير ثم يضغط فعلياً
+  if(!el||tour.stopped) return false; tCap(text); el.scrollIntoView({block:'center',behavior:'smooth'}); await tsleep(500);
+  var r=el.getBoundingClientRect(), c=tCursor(); c.style.left=(r.left+r.width/2)+'px'; c.style.top=(r.top+r.height/2)+'px'; tHl(el,true); await tsleep(ms||2400);
+  if(tour.stopped){ tHl(el,false); return false; }
+  c.classList.add('tap'); await tsleep(260); c.classList.remove('tap'); tHl(el,false); tour.skip=false;
+  if(el.tagName==='INPUT'){ el.checked=true; } el.click(); await tsleep(700); tour.skip=false; return true;
+}
+async function tSay(text,ms){ tCap(text); await tsleep(ms||3200); tour.skip=false; }
+async function tLogin(role,roleLbl,chipIdx,who){
+  await tClick(tFind('.role',roleLbl),'① اختر دورك: «'+roleLbl+'»');
+  var chips=document.querySelectorAll('.quick .chips .chip'); await tClick(chips[chipIdx||0],'② اضغط «تعبئة» ليكتب الحساب التجريبي تلقائياً ('+who+')');
+  await tClick(tFind('form button[type=submit]'),'③ اضغط «دخول»');
+}
+async function tLogout(){ await tClick(tFind('.tools .btn','خروج'),'نضغط «خروج» للانتقال إلى دور آخر'); }
+async function tourRun(){
+  var T0=Object.keys(TEACHERS)[0], sec='M01', sid=STUDS[sec][0];
+  tour.stopped=false; tour.paused=false;
+  try{
+    cur=null; demoGoto(START); demoGoto('2027-02-02');
+    delete S.teacher[sec+'|U-02']; delete S.student[sid+'|U-02']; S.notifs=S.notifs.filter(function(n){ return n.text.indexOf('U-02 للشعبة '+sec)<0; }); save(); render();
+    await tSay('🎬 جولة موجّهة: سترى المؤشر يضغط الأزرار فعلياً، والبيانات تجريبية ولا تمس بياناتك. التاريخ المحاكى: 2 فبراير 2027.',3800);
+    // ----- رئيس القسم
+    await tLogin('head','رئيس القسم',0,'رئيس القسم');
+    await tSay('هذه لوحة رئيس القسم.',1500);
+    await tShow(document.querySelector('.kpis'),'مؤشرات الإنجاز: نسبة المدرسين والطلاب والوحدات المتأخرة.',3400);
+    var red=tFind('.alert.blink-red');
+    if(red) await tShow(red,'⚠️ تنبيه أحمر وامض: المدرس تأخر عن إنهاء وحدة. نريد مراسلته.',3600);
+    var act=tFind('.alert.blink-red .btn.red','مراسلة');
+    if(act){ await tClick(act,'نضغط «مراسلة المدرس» لاتخاذ إجراء'); await tShow(document.getElementById('akind'),'اختر نوع الإجراء: اعتماد خطة / طلب تفاصيل / تنبيه بالتأخر.',3400); await tClick(tFind('#modal .btn.green','إرسال'),'ثم «إرسال للمدرس»'); }
+    await tLogout();
+    // ----- المدرس
+    await tLogin('teacher','المدرس',0,'ATAALAH ALQATAN');
+    var msg=tFind('.alert .btn.sec','تم الاطلاع');
+    if(msg){ await tShow(msg.closest('.alert'),'✉️ وصلت رسالة رئيس القسم إلى المدرس.',3000); await tClick(msg,'«تم الاطلاع» لإيقاف الوميض'); }
+    await tShow(tFind('.chips .chip','M01'),'اختر شعبتك من هنا.',2200);
+    var b=tUnit('U-02','تأكيد إتمام');
+    if(b){ await tClick(b,'اضغط «تأكيد إتمام الوحدة» عند الانتهاء من تدريس U-02'); await tShow(document.getElementById('mbody'),'رسالة تأكيد: يتم مرة واحدة ولا يمكن التراجع.',3200); await tClick(tFind('#modal .btn.green','تأكيد نهائي'),'نختار «تأكيد نهائي»'); }
+    await tShow(tUnit('U-01','طلب خطة')||tFind('.unit .btn.red'),'وإذا تأخرت وحدة: «طلب خطة تعويض» يصل رئيس القسم كتنبيه أحمر.',3400);
+    await tLogout();
+    // ----- الطالب
+    await tLogin('student','الطالب',0,'أول طالب في '+sec);
+    var sb=tUnit('U-02','تأكيد إتمام');
+    if(sb){ await tClick(sb,'الطالب يضغط «تأكيد إتمام الوحدة»'); var yes=document.querySelector('input[name=rv][value="نعم"]'); await tClick(yes,'يجيب: هل تحتاج مراجعة؟ نختار «نعم»'); await tClick(tFind('#modal .btn:not(.sec)','تأكيد'),'ثم «تأكيد»'); }
+    await tShow(tFind('.kpis'),'تقدّم الطالب يظهر هنا، والتأكيد مرة واحدة لكل وحدة.',3000);
+    await tLogout();
+    // ----- رئيس القسم مرة أخرى
+    await tLogin('head','رئيس القسم',0,'رئيس القسم');
+    var gr=tFind('.alert.blink-green'); if(gr) await tShow(gr,'✅ تنبيه أخضر وامض: المدرس أكّد إتمام U-02 للشعبة M01.',3600);
+    await tClick(tFind('.tab','الوحدات'),'تبويب «الوحدات»: نسبة الإنجاز لكل وحدة');
+    await tClick(tFind('.tab','الشعب والطلاب'),'تبويب «الشعب والطلاب»: أرقام تأكيد الطلاب ومن طلب المراجعة');
+    await tShow(tFind('.tools .btn','Excel'),'ومن هنا يخرج رئيس القسم تقرير Excel لمصفوفة الإنجاز.',3200);
+    await tLogout();
+    // ----- مدير السنة
+    await tLogin('director','مدير السنة الأولى',0,'مدير السنة الأولى');
+    var dr=tFind('.alert.blink-red'); if(dr) await tShow(dr,'مدير السنة الأولى يرى تنبيهات وامضة: 🔴 للتأخر و🟢 للإنجاز.',3600);
+    await tClick(tFind('.tab','أداء المدرسين'),'تبويب «أداء المدرسين»');
+    await tClick(tFind('.tab','المتأخرات'),'تبويب «المتأخرات»: من تأخر وكم يوماً');
+    await tShow(tFind('.tools .btn','Excel'),'وتقرير Excel تنفيذي بخمس أوراق.',3000);
+    tCap('✅ انتهت الجولة'); tourEnd(true);
+  }catch(e){ if(!tour.stopped) tourEnd(true); }
+}
+function tourEnd(done){
+  var b=document.getElementById('tour-bar'); if(!b) return;
+  document.getElementById('tour-cap').textContent=done?'✅ انتهت الجولة. ماذا تريد؟':'تم إيقاف الجولة';
+  document.getElementById('tour-ctl').innerHTML='<button class="dm-b" onclick="tourStart()">↻ إعادة الجولة</button><button class="dm-b" onclick="tourToTimelapse()">⏩ عرض الفصل كاملاً</button><button class="dm-b" onclick="tourStop()">إنهاء</button>';
+  var c=document.getElementById('tour-cur'); if(c) c.remove();
+}
+function tourStart(){
+  tour.stopped=true; setTimeout(function(){
+    document.getElementById('tour-bar') && document.getElementById('tour-bar').remove(); var c0=document.getElementById('tour-cur'); if(c0) c0.remove(); var d0=document.getElementById('demobar'); if(d0) d0.remove();
+    TOUR=true; if(!DEMO){ KEY='fcom001_demo_sim'; DEMO=true; MEM=null; demo.ev=demoBuild(); }
+    S={teacher:{},student:{},comp:{},notifs:[],msgs:[],dirAck:{},sim:START}; demo.i=0; demo.date=START; demo.last=''; demo.view='head';
+    document.body.classList.add('demo','tour'); window.scrollTo(0,0);
+    var b=document.createElement('div'); b.id='tour-bar';
+    b.innerHTML='<div id="tour-cap">…</div><div id="tour-ctl" class="dm-row"><button id="tour-pp" class="dm-b" onclick="tourPause()">⏸ إيقاف مؤقت</button><button class="dm-b" onclick="tour.skip=true">⏭ تخطي</button><button class="dm-b" style="background:#b91c1c;border-color:#b91c1c" onclick="tourStop()">✕ إنهاء</button></div>';
+    document.body.appendChild(b); tCursor(); tour.stopped=false; tour.paused=false; tour.skip=false; tourRun();
+  },80);
+}
+function tourPause(){ tour.paused=!tour.paused; document.getElementById('tour-pp').textContent=tour.paused?'▶ متابعة':'⏸ إيقاف مؤقت'; }
+function tourStop(){
+  tour.stopped=true; TOUR=false; DEMO=false; ['tour-bar','tour-cur','demobar'].forEach(function(i){ var e=document.getElementById(i); if(e) e.remove(); });
+  document.body.classList.remove('demo','tour'); try{ localStorage.removeItem('fcom001_demo_sim'); }catch(e){}
+  KEY=DEMO_KEY0; MEM=null; S=load(); cur=null; ui.err=''; render();
+}
+function tourToTimelapse(){ ['tour-bar','tour-cur'].forEach(function(i){ var e=document.getElementById(i); if(e) e.remove(); }); document.body.classList.remove('tour'); TOUR=false; DEMO=false; demoStart(); }
 
 /* ===================== التشغيل ===================== */
 function render(){
