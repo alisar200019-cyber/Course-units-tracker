@@ -139,7 +139,14 @@ th{background:#dff3e4;color:#14532d;font-weight:800;border-color:#b7e0c3}
 @media (hover:none){.btn:hover{background:var(--pri)}.btn.red:hover{background:var(--red)}.btn.green:hover{background:var(--green)}.btn.sec:hover{background:#e8eef3}}
 .wa{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 14px;border-radius:99px;background:#15803d;color:#fff;font-weight:700;font-size:14px;line-height:1.3;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .wa:active{background:#116530}
-@media print{.wa{display:none!important}}
+.help-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 18px 8px 14px;border-radius:99px;border:0;background:#0f6b6e;color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.help-fab span{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#0f6b6e;font-size:18px;line-height:1}
+.hq{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+.hq summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px;list-style-position:inside}
+.hq div{padding:0 14px 12px;line-height:1.8;font-size:15px;color:#334155}
+.hq.step summary{background:#dff3e4;color:#14532d;border-radius:12px}
+.hnote{background:#fef3c7;border:1px solid #f5d98a;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.8;margin-top:10px}
+@media print{.wa,.help-fab{display:none!important}}
 @media print{.tabs,.hdr .tools,.btn,#toast,#modal{display:none!important}body{background:#fff}.card,.unit{break-inside:avoid;border-color:#999}.blink-green,.blink-red{animation:none}}
 </style>
 </head>
@@ -266,7 +273,7 @@ function lateGroups(secList){
 
 /* ===================== أدوات الواجهة ===================== */
 function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast._h); toast._h=setTimeout(function(){t.style.display='none';},2600); }
-function openModal(h){ document.getElementById('mbody').innerHTML=h; document.getElementById('modal').style.display='flex'; }
+function openModal(h,wide){ var b=document.getElementById('mbody'); b.innerHTML=h; b.style.maxWidth=wide?'680px':''; document.getElementById('modal').style.display='flex'; }
 function closeModal(){ document.getElementById('modal').style.display='none'; }
 function push(type, text, ref){ S.notifs.unshift({id:Date.now()+Math.random(), type:type, text:text, ref:ref||null, ts:new Date().toISOString(), read:false}); }
 function fmtTs(ts){ var d=new Date(ts); return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+' — '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
@@ -314,6 +321,7 @@ function renderLogin(){
    + '<button class="btn" style="width:100%;padding:11px" type="submit">دخول</button></form>'
    + '<div class="quick"><div class="muted" style="margin-bottom:6px">تعبئة سريعة للحسابات التجريبية'+(r==='student'?' (أول طالب في كل شعبة)':'')+':</div><div class="chips">'+q+'</div>'
    + (r==='student'?'<div class="muted" style="margin-top:8px">الرقم السري للطالب: <b dir="ltr">FCOM#</b> + آخر 4 أرقام من رقمه الجامعي.</div>':'')
+   + '<div style="text-align:center;margin-top:12px"><button class="chip" type="button" onclick="openHelp(ui.loginRole)">كيف أدخل؟ مساعدة</button></div>'
    + '</div></div></div>';
 }
 
@@ -497,7 +505,7 @@ function sectionsTab(){
 function renderTeacher(){
   var T = TEACHERS[cur.user];
   if(!ui.sec || T.secs.indexOf(ui.sec)<0) ui.sec = T.secs[0];
-  var s = ui.sec, h = '';
+  var s = ui.sec, h = welcome('teacher');
   S.msgs.filter(function(m){ return m.to===cur.user; }).slice(0,5).forEach(function(m){
     var cls = m.read ? 'static-green' : (m.kind==='approve' ? 'blink-green' : 'blink-red');
     h += '<div class="alert '+cls+'"><span>✉️ رسالة من رئيس القسم — '+m.uid+' / '+m.secs.replace(/,/g,'، ')+'<br><span style="font-weight:400;white-space:pre-wrap;font-size:14px">'+esc(m.text)+'</span><br><small style="font-weight:400">'+fmtTs(m.ts)+'</small></span>'
@@ -510,7 +518,7 @@ function renderTeacher(){
   T.secs.forEach(function(x){ done += secDoneCount(x); });
   h += '<div class="grid kpis" style="margin-bottom:14px"><div class="kpi"><b>'+T.secs.length+'</b><span>عدد شعبك</span></div><div class="kpi"><b>'+pct(done,total)+'%</b><span>إنجازك ('+done+' من '+total+')</span></div></div>';
   h += tabs([['secs','شعبي ووحداتي'],['timeline','الجدول الزمني']]);
-  if(ui.tab==='timeline') return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+timelineHTML()+'</div>'+waBtn();
+  if(ui.tab==='timeline') return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+timelineHTML()+'</div>'+waBtn()+helpBtn('teacher');
   h += '<div class="card"><div class="chips" style="margin-bottom:10px">'+T.secs.map(function(x){ return '<button class="chip '+(x===s?'on':'')+'" onclick="setSec(\''+x+'\')">'+x+'</button>'; }).join('')+'</div>'
     + '<h3>الشعبة '+s+' — '+STUDS[s].length+' طالباً</h3>';
   UNITS.forEach(function(u){
@@ -530,7 +538,7 @@ function renderTeacher(){
     h += '</div></div>';
   });
   h += '</div>';
-  return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+'</div>'+waBtn();
+  return '<div class="wrap">'+header('مدرس — '+T.secs.join('، '))+h+'</div>'+waBtn()+helpBtn('teacher');
 }
 function askTeacher(sec, uid){
   if(S.teacher[sec+'|'+uid]) return;
@@ -559,10 +567,10 @@ function doComp(sec, uid){
 function renderStudent(){
   var sec = cur.sec, id = cur.user, n = 0;
   UNITS.forEach(function(u){ if(S.student[id+'|'+u.id]) n++; });
-  var h = '<div class="grid kpis" style="margin-bottom:14px"><div class="kpi"><b>'+sec+'</b><span>شعبتك — المدرس: '+tName(sec)+'</span></div>'
+  var h = welcome('student') + '<div class="grid kpis" style="margin-bottom:14px"><div class="kpi"><b>'+sec+'</b><span>شعبتك — المدرس: '+tName(sec)+'</span></div>'
     + '<div class="kpi"><b>'+n+' / 8</b><span>وحدات أكّدت إتمامها</span><div class="bar" style="margin-top:6px"><i style="width:'+pct(n,8)+'%"></i></div></div></div>';
   h += tabs([['units','وحداتي'],['timeline','الجدول الزمني']]);
-  if(ui.tab==='timeline') return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+timelineHTML()+'</div>';
+  if(ui.tab==='timeline') return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+timelineHTML()+'</div>'+helpBtn('student');
   UNITS.forEach(function(u){
     var key = id+'|'+u.id, mine = S.student[key], tc = S.teacher[sec+'|'+u.id], st = state(u,sec);
     var started = today() >= u.start;
@@ -573,7 +581,7 @@ function renderStudent(){
               : '<button class="btn" '+(started?'':'disabled title="لم تبدأ الوحدة بعد"')+' onclick="askStud(\''+u.id+'\')">تأكيد إتمام الوحدة</button>')
       + '</div></div>';
   });
-  return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+'</div>';
+  return '<div class="wrap">'+header('طالب — الشعبة '+sec)+h+'</div>'+helpBtn('student');
 }
 function askStud(uid){
   if(S.student[cur.user+'|'+uid]) return;
@@ -585,6 +593,97 @@ function doStud(uid){
   var v = document.querySelector('input[name=rv]:checked');
   S.student[key] = {ts:new Date().toISOString(), review: v ? v.value : 'لا'};
   save(); closeModal(); toast('تم تسجيل تأكيدك'); render();
+}
+
+
+/* ===================== مركز المساعدة ===================== */
+var HELP={
+ student:{title:'الطالب',
+  quick:[
+   ['سجّل الدخول','اختر أيقونة «الطالب»، واكتب رقمك الجامعي كاسم مستخدم، والرقم السري هو FCOM# متبوعاً بآخر 4 أرقام من رقمك الجامعي.'],
+   ['اعرف وحداتك','ستجد 8 وحدات (U-01 إلى U-08). تحت كل وحدة موعدها وحالتها: قيد التدريس أو قادمة أو أكّد المدرس الإتمام.'],
+   ['أكّد إتمام الوحدة','بعد أن تنهي دراسة الوحدة اضغط «تأكيد إتمام الوحدة»، ثم أجب عن سؤال: هل تحتاج إلى مراجعة؟ (لا / نعم).'],
+   ['تذكّر','التأكيد يتم مرة واحدة فقط لكل وحدة، ويُقفل الزر بعده ولا يمكن التراجع.'],
+   ['الجدول الزمني','من تبويب «الجدول الزمني» تجد أسابيع الدراسة والإجازات والاختبارات.']],
+  faq:[
+   ['لماذا زر «تأكيد إتمام الوحدة» معطّل؟','يكون معطلاً في حالتين: الوحدة لم يبدأ موعدها بعد، أو أنك أكّدتها سابقاً. ينفتح الزر تلقائياً عند بداية موعد الوحدة.'],
+   ['أخطأت في إجابة «هل تحتاج مراجعة؟» فهل أعدّلها؟','لا يمكن التعديل من حسابك لأن التأكيد يُقفل نهائياً. أخبر مدرس شعبتك ليعرف ذلك.'],
+   ['ماذا يفيد سؤال المراجعة؟','يساعد مدرسك على معرفة الوحدات التي يحتاج فيها عدد من الطلاب إلى إعادة أو شرح إضافي.'],
+   ['ماذا تعني عبارة «المدرس أكّد الإتمام»؟','تعني أن مدرس شعبتك أنهى تدريس الوحدة وسجّل ذلك في النظام. وهذا لا يغني عن تأكيدك أنت.'],
+   ['من يرى تأكيداتي؟','يطّلع مدرس شعبتك ورئيس القسم على حالة التأكيد، ولا يراها بقية الطلاب.'],
+   ['نسيت الرقم السري، ماذا أفعل؟','الرقم السري هو FCOM# ثم آخر 4 أرقام من رقمك الجامعي. مثال: رقم 202600706 رقمه السري FCOM#0706.'],
+   ['لا يقبل النظام رقمي الجامعي','تأكد أن اختيارك أيقونة «الطالب»، وأنك كتبت الرقم بلا مسافات. إن استمرت المشكلة فتواصل مع مدرس شعبتك لأن الدخول يقتصر على الطلاب المسجلين في الشعب.'],
+   ['هل أستطيع الدخول على شعبة غير شعبتي؟','لا. كل طالب يرى شعبته فقط.']]},
+ teacher:{title:'المدرس',
+  quick:[
+   ['سجّل الدخول','اختر أيقونة «المدرس»، واكتب رقمك الوظيفي كاسم مستخدم مع رقمك السري.'],
+   ['اختر الشعبة','تظهر شعبك المسندة إليك كأزرار في أعلى البطاقة. اضغط الشعبة لعرض وحداتها الثماني.'],
+   ['تابع الطلاب','تحت كل وحدة تجد عدد الطلاب الذين أكدوا الإتمام ونسبتهم، وعدد من طلب المراجعة.'],
+   ['أكّد إتمام الوحدة','عند انتهاء تدريس الوحدة اضغط «تأكيد إتمام الوحدة». يتم ذلك مرة واحدة لكل وحدة في كل شعبة، وبعده يصل إشعار أخضر لرئيس القسم.'],
+   ['عند التأخر','إن تأخرت في وحدة فاضغط «طلب خطة تعويض» واكتب السبب. يصل لرئيس القسم إشعار، وسيظهر رده في أعلى صفحتك.']],
+  faq:[
+   ['متى يعمل زر «تأكيد إتمام الوحدة»؟','يعمل من بداية موعد الوحدة. قبل ذلك يكون معطلاً لأن الوحدة قادمة.'],
+   ['هل أستطيع التراجع بعد التأكيد؟','لا. التأكيد نهائي ويُقفل الزر. إن حدث خطأ فتواصل مع رئيس القسم.'],
+   ['متى تظهر الوحدة «متأخرة»؟','عندما ينتهي موعد الوحدة دون أن تؤكد إتمامها. يظهر ذلك لك ولرئيس القسم.'],
+   ['متى أستخدم «طلب خطة تعويض»؟','عندما لم تنجز الوحدة في موعدها. يصل رئيس القسم إشعار أحمر، ويرد باعتماد الخطة أو طلب تفاصيل أو تنبيه.'],
+   ['هل أستطيع تأكيد الوحدة بعد طلب خطة التعويض؟','نعم. بقاء زر التأكيد متاحاً يسمح لك بتأكيد الإتمام بعد تنفيذ خطة التعويض.'],
+   ['أين أجد رد رئيس القسم؟','تظهر رسالته في أعلى صفحتك. اضغط «تم الاطلاع» بعد قراءتها.'],
+   ['ماذا تعني نسبة تأكيد الطلاب؟','هي عدد الطلاب الذين أكدوا إتمام الوحدة مقسوماً على عدد طلاب الشعبة. وهي مؤشر مساعد ولا تغني عن تأكيدك.'],
+   ['هل أرى شعباً غير شعبي؟','لا. تظهر لك الشعب المسندة إليك فقط.'],
+   ['كيف أستفسر عن النظام؟','استخدم زر واتساب الأخضر أسفل يسار الصفحة وسيفتح محادثة للاستفسار.']]},
+ head:{title:'رئيس القسم',
+  quick:[['الدخول','اختر «رئيس القسم»، واستخدم زر التعبئة السريعة للحساب التجريبي.']],
+  faq:[['من يستطيع رؤية كل الشعب؟','رئيس القسم فقط، أما المدرس فيرى شعبه والطالب شعبته.']]}
+};
+var HELP_TRB=[
+ ['الصفحة تظهر فارغة','افتح الرابط من متصفح Safari أو Chrome. لا تفتح الملف من معاينة واتساب أو من تطبيق الملفات لأنها لا تشغّل الصفحات التفاعلية.'],
+ ['لا يظهر تأكيدي لدى رئيس القسم أو المدرس','في هذه النسخة التجريبية تُحفظ البيانات داخل متصفح كل جهاز. لذلك لا يرى جهاز بيانات جهاز آخر. المطلوب للتشغيل الفعلي ربط النظام بقاعدة بيانات مشتركة.'],
+ ['اختفت تأكيداتي بعد تغيير الجهاز أو مسح بيانات المتصفح','لأن الحفظ محلي في المتصفح. استخدم الجهاز والمتصفح نفسيهما، ولا تمسح بيانات الموقع أثناء التجربة.'],
+ ['الأزرار لا تستجيب','حدّث الصفحة، وتأكد من اتصالك بالإنترنت. على الآيفون افتح الرابط في Safari.'],
+ ['كيف أضيف النظام على شاشة الجوال؟','في Safari اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية». وفي Chrome على أندرويد اضغط القائمة ثم «إضافة إلى الشاشة الرئيسية».']
+];
+function helpWelcomeSeen(role){ try{ return localStorage.getItem('fcom_help_'+role)==='1'; }catch(e){ return !!(window.__hs&&window.__hs[role]); } }
+function helpWelcomeDismiss(role){ try{ localStorage.setItem('fcom_help_'+role,'1'); }catch(e){ (window.__hs=window.__hs||{})[role]=1; } }
+function welcome(role){
+  if(helpWelcomeSeen(role)) return '';
+  return '<div class="alert" style="background:#e0f2fe;border:2px solid #0284c7;color:#0c4a6e"><span>مرحباً بك في النظام. هل هذه أول مرة تستخدمه؟ جولة سريعة تشرح لك الخطوات.</span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="welcomeGo(\''+role+'\')">ابدأ الجولة</button><button class="btn sec" onclick="welcomeSkip(\''+role+'\')">لاحقاً</button></span></div>';
+}
+function welcomeGo(role){ helpWelcomeDismiss(role); render(); openHelp(role,'quick'); }
+function welcomeSkip(role){ helpWelcomeDismiss(role); render(); }
+function helpBtn(role){ return '<button class="help-fab" onclick="openHelp(\''+role+'\')" aria-label="مركز المساعدة"><span>؟</span>مساعدة</button>'; }
+function openHelp(role,tab){
+  if(!HELP[role]) role='student';
+  ui.help={role:role,tab:tab||'quick',q:''};
+  var H=HELP[role], foot='';
+  if(role==='teacher') foot='<div class="hnote">للاستفسار عن النظام: <a href="https://wa.me/966583306098" target="_blank" rel="noopener"><b dir="ltr">0583306098</b> واتساب</a></div>';
+  else if(role==='student' && cur && cur.sec) foot='<div class="hnote">إن لم تجد إجابتك فتواصل مع مدرس شعبتك: <b>'+esc(tName(cur.sec))+'</b>.</div>';
+  else foot='<div class="hnote">إن لم تجد إجابتك فتواصل مع مدرس شعبتك أو مع قسم مهارات تطوير الذات.</div>';
+  openModal('<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">مركز المساعدة — '+H.title+'</h3><button class="btn sec" onclick="closeModal()" aria-label="إغلاق">إغلاق</button></div>'
+   +'<div class="field" style="margin:10px 0 8px"><input id="hq" type="search" placeholder="ابحث في المساعدة…" oninput="helpSearch(this.value)" autocomplete="off"></div>'
+   +'<div class="chips" id="htabs" style="margin-bottom:10px"></div><div id="hlist"></div>'+foot, true);
+  helpList();
+}
+function helpSearch(v){ ui.help.q=(v||'').trim(); helpList(); }
+function helpTab(t){ ui.help.tab=t; ui.help.q=''; var i=document.getElementById('hq'); if(i) i.value=''; helpList(); }
+function helpItem(q,a,step){ return '<details class="hq'+(step?' step':'')+'"><summary>'+q+'</summary><div>'+a+'</div></details>'; }
+function helpList(){
+  var st=ui.help, H=HELP[st.role], tabs=[['quick','البداية السريعة'],['faq','أسئلة شائعة'],['trb','حل المشكلات']];
+  document.getElementById('htabs').innerHTML = st.q ? '<span class="muted">نتائج البحث عن «'+esc(st.q)+'»</span>' : tabs.map(function(t){ return '<button class="chip '+(st.tab===t[0]?'on':'')+'" onclick="helpTab(\''+t[0]+'\')">'+t[1]+'</button>'; }).join('');
+  var items=[];
+  if(st.q){
+    var q=st.q.toLowerCase();
+    H.quick.forEach(function(x,i){ items.push([(i+1)+'. '+x[0],x[1],true]); });
+    H.faq.forEach(function(x){ items.push([x[0],x[1],false]); });
+    HELP_TRB.forEach(function(x){ items.push([x[0],x[1],false]); });
+    items=items.filter(function(x){ return (x[0]+' '+x[1]).toLowerCase().indexOf(q)>-1; });
+    document.getElementById('hlist').innerHTML = items.length ? items.map(function(x){ return helpItem(x[0],x[1],x[2]); }).join('') : '<div class="muted" style="padding:10px">لا توجد نتائج. جرّب كلمة أخرى مثل: تأكيد، مراجعة، الدخول.</div>';
+    return;
+  }
+  if(st.tab==='quick') items=H.quick.map(function(x,i){ return helpItem((i+1)+'. '+x[0],x[1],true); });
+  else if(st.tab==='faq') items=H.faq.map(function(x){ return helpItem(x[0],x[1],false); });
+  else items=HELP_TRB.map(function(x){ return helpItem(x[0],x[1],false); });
+  document.getElementById('hlist').innerHTML=items.join('');
+  if(st.tab==='quick'){ var d=document.querySelector('#hlist details'); if(d) d.open=true; }
 }
 
 /* ===================== تقرير Excel ===================== */
